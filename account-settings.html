@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account Settings — HiXeX Ghana</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="auth.css" />
+  <style>
+    .page-hero { padding:80px 0 48px; text-align:center; position:relative; }
+    .page-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,175,55,.1), transparent 70%); }
+    .page-hero h1 { font-family:var(--font-d); font-weight:900; font-size:clamp(40px,7vw,72px); color:var(--white); position:relative; }
+    .page-hero h1 span { color:var(--accent); }
+    .settings-section { padding:0 0 100px; }
+    .settings-grid { display:grid; grid-template-columns:280px 1fr; gap:32px; align-items:start; }
+    .settings-nav { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:8px; position:sticky; top:100px; }
+    .settings-nav-item { display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:10px; font-size:14px; color:var(--muted); cursor:pointer; transition:.2s; }
+    .settings-nav-item:hover { background:var(--bg3); color:var(--text); }
+    .settings-nav-item.active { background:rgba(212,175,55,.1); color:var(--accent); }
+    .settings-nav-item span:first-child { font-size:16px; width:20px; }
+    .settings-panel { display:none; }
+    .settings-panel.active { display:block; }
+    .settings-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:32px; margin-bottom:20px; }
+    .settings-card-title { font-family:var(--font-d); font-weight:700; font-size:20px; color:var(--white); margin-bottom:4px; text-transform:uppercase; }
+    .settings-card-sub { color:var(--muted); font-size:13px; margin-bottom:24px; }
+    .settings-form-group { margin-bottom:16px; }
+    .settings-form-group label { display:block; font-size:11px; font-weight:600; color:var(--muted); letter-spacing:.1em; text-transform:uppercase; margin-bottom:6px; }
+    .settings-input { width:100%; background:var(--bg3); border:1.5px solid var(--border); border-radius:10px; color:var(--text); font-family:var(--font-b); font-size:14px; padding:12px 16px; outline:none; transition:.2s; }
+    .settings-input:focus { border-color:var(--accent); }
+    .settings-input:disabled { opacity:.5; cursor:not-allowed; }
+    .settings-form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .save-btn { background:var(--accent); color:#000; font-family:var(--font-d); font-weight:700; font-size:16px; padding:12px 28px; border-radius:10px; border:none; cursor:pointer; transition:.2s; }
+    .save-btn:hover { background:#e6c200; transform:translateY(-1px); }
+    .avatar-section { display:flex; align-items:center; gap:24px; margin-bottom:28px; }
+    .avatar-big { width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg,var(--accent3),var(--accent)); display:flex; align-items:center; justify-content:center; font-family:var(--font-d); font-weight:700; font-size:32px; color:#fff; flex-shrink:0; }
+    .avatar-info h3 { font-family:var(--font-d); font-weight:700; font-size:22px; color:var(--white); }
+    .avatar-info p { color:var(--muted); font-size:13px; margin-top:4px; }
+    .danger-zone { background:rgba(255,61,107,.04); border:1px solid rgba(255,61,107,.2); border-radius:16px; padding:24px; }
+    .danger-title { font-family:var(--font-d); font-weight:700; font-size:16px; color:#ff3d6b; margin-bottom:8px; text-transform:uppercase; }
+    .danger-desc { color:var(--muted); font-size:13px; margin-bottom:16px; line-height:1.6; }
+    .danger-btn { background:rgba(255,61,107,.1); color:#ff3d6b; border:1.5px solid rgba(255,61,107,.3); font-family:var(--font-d); font-weight:700; font-size:14px; padding:10px 20px; border-radius:10px; cursor:pointer; transition:.2s; }
+    .danger-btn:hover { background:rgba(255,61,107,.2); }
+    .pref-toggle { display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--border); }
+    .pref-toggle:last-child { border-bottom:none; }
+    .pref-label { font-size:14px; color:var(--text); }
+    .pref-sub { font-size:12px; color:var(--muted); margin-top:2px; }
+    .toggle-track { position:relative; width:44px; height:24px; background:var(--border); border-radius:12px; cursor:pointer; transition:background .2s; flex-shrink:0; }
+    .toggle-track.on { background:var(--accent); }
+    .toggle-knob { position:absolute; top:3px; left:3px; width:18px; height:18px; background:#fff; border-radius:50%; transition:transform .2s; }
+    .toggle-track.on .toggle-knob { transform:translateX(20px); }
+    .join-date { background:var(--bg3); border-radius:10px; padding:12px 16px; font-size:13px; color:var(--muted); margin-top:12px; }
+    .join-date strong { color:var(--white); }
+    @media(max-width:768px) { .settings-grid{grid-template-columns:1fr;} .settings-nav{position:static;} .settings-form-row{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <div id="notif-bar">🇬🇭 Free Shipping on Orders Above GHS 500<button onclick="this.parentElement.style.display='none'">✕</button></div>
+  <header>
+    <nav class="container">
+      <a class="nav-logo" href="index.html">Hi<span>XeX</span></a>
+      <div class="nav-links"><a href="index.html">Home</a><a href="index.html#products">Shop</a></div>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline">← Back to Shop</a>
+        <button class="btn btn-primary btn-auth-out" id="auth-nav-btn" onclick="openAuth('login')">Sign In</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-label">Your Profile</div>
+        <h1>Account <span>Settings</span></h1>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <div class="container">
+        <div class="settings-grid">
+          <!-- Sidebar Nav -->
+          <div class="settings-nav">
+            <div class="settings-nav-item active" onclick="showPanel('profile', this)"><span>👤</span><span>Profile</span></div>
+            <div class="settings-nav-item" onclick="showPanel('security', this)"><span>🔒</span><span>Security</span></div>
+            <div class="settings-nav-item" onclick="showPanel('preferences', this)"><span>🔔</span><span>Preferences</span></div>
+            <div class="settings-nav-item" onclick="showPanel('addresses', this)"><span>📍</span><span>Addresses</span></div>
+            <div style="height:1px;background:var(--border);margin:8px 0"></div>
+            <div class="settings-nav-item" onclick="window.location.href='my-orders.html'"><span>📦</span><span>My Orders</span></div>
+            <div class="settings-nav-item" onclick="window.location.href='wishlist.html'"><span>❤️</span><span>Wishlist</span></div>
+            <div style="height:1px;background:var(--border);margin:8px 0"></div>
+            <div class="settings-nav-item" style="color:var(--accent2)" onclick="handleLogout()"><span>🚪</span><span>Sign Out</span></div>
+          </div>
+
+          <!-- Panels -->
+          <div>
+            <!-- Profile Panel -->
+            <div class="settings-panel active" id="panel-profile">
+              <div class="settings-card">
+                <div class="avatar-section">
+                  <div class="avatar-big" id="avatarDisplay">KA</div>
+                  <div class="avatar-info">
+                    <h3 id="displayName">Loading...</h3>
+                    <p id="displayEmail"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8de1e2ece9e4e3eacde8e0ece4e1a3eee2e0">[email&#160;protected]</a></p>
+                    <div class="join-date">Member since <strong id="joinDate">—</strong></div>
+                  </div>
+                </div>
+                <div class="settings-card-title">Personal Information</div>
+                <div class="settings-card-sub">Update your name and contact details.</div>
+                <div class="settings-form-row">
+                  <div class="settings-form-group"><label>First Name</label><input class="settings-input" type="text" id="editFirstName" placeholder="Kwame" /></div>
+                  <div class="settings-form-group"><label>Last Name</label><input class="settings-input" type="text" id="editLastName" placeholder="Asante" /></div>
+                </div>
+                <div class="settings-form-group"><label>Email Address</label><input class="settings-input" type="email" id="editEmail" disabled title="Email cannot be changed" /></div>
+                <div class="settings-form-group">
+                  <label>Mobile Money Number (Ghana)</label>
+                  <input class="settings-input" type="tel" id="editPhone" placeholder="024 000 0000" />
+                </div>
+                <button class="save-btn" onclick="saveProfile()">Save Changes</button>
+              </div>
+            </div>
+
+            <!-- Security Panel -->
+            <div class="settings-panel" id="panel-security">
+              <div class="settings-card">
+                <div class="settings-card-title">Change Password</div>
+                <div class="settings-card-sub">Use a strong password with at least 8 characters.</div>
+                <div class="settings-form-group"><label>Current Password</label><input class="settings-input" type="password" id="curPw" placeholder="Enter current password" /></div>
+                <div class="settings-form-group"><label>New Password</label><input class="settings-input" type="password" id="newPw" placeholder="Min. 8 characters" oninput="checkPasswordStrength(this.value)" /></div>
+                <div class="pw-strength" style="margin-bottom:16px"><div class="pw-strength-bar"><div class="pw-strength-fill" id="pw-fill"></div></div><div class="pw-strength-label" id="pw-label"></div></div>
+                <div class="settings-form-group"><label>Confirm New Password</label><input class="settings-input" type="password" id="cfPw" placeholder="Repeat new password" /></div>
+                <button class="save-btn" onclick="changePassword()">Update Password</button>
+              </div>
+              <div class="danger-zone" style="margin-top:20px">
+                <div class="danger-title">⚠️ Danger Zone</div>
+                <div class="danger-desc">Permanently delete your account and all associated data. This action cannot be undone.</div>
+                <button class="danger-btn" onclick="deleteAccount()">Delete My Account</button>
+              </div>
+            </div>
+
+            <!-- Preferences Panel -->
+            <div class="settings-panel" id="panel-preferences">
+              <div class="settings-card">
+                <div class="settings-card-title">Notifications</div>
+                <div class="settings-card-sub">Choose what updates you'd like to receive.</div>
+                <div class="pref-toggle">
+                  <div><div class="pref-label">Order Updates</div><div class="pref-sub">Tracking and delivery notifications</div></div>
+                  <div class="toggle-track on" id="toggle-orders" onclick="togglePref(this)"><div class="toggle-knob"></div></div>
+                </div>
+                <div class="pref-toggle">
+                  <div><div class="pref-label">New Arrivals</div><div class="pref-sub">Be first to know about new products</div></div>
+                  <div class="toggle-track on" id="toggle-arrivals" onclick="togglePref(this)"><div class="toggle-knob"></div></div>
+                </div>
+                <div class="pref-toggle">
+                  <div><div class="pref-label">Promotions & Sales</div><div class="pref-sub">Exclusive deals and promo codes</div></div>
+                  <div class="toggle-track on" id="toggle-promos" onclick="togglePref(this)"><div class="toggle-knob"></div></div>
+                </div>
+                <div class="pref-toggle">
+                  <div><div class="pref-label">Newsletter</div><div class="pref-sub">Weekly Ghanaian fashion inspiration</div></div>
+                  <div class="toggle-track" id="toggle-newsletter" onclick="togglePref(this)"><div class="toggle-knob"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Addresses Panel -->
+            <div class="settings-panel" id="panel-addresses">
+              <div class="settings-card">
+                <div class="settings-card-title">Saved Address</div>
+                <div class="settings-card-sub">Your default delivery address for faster checkout.</div>
+                <div class="settings-form-group"><label>Street Address</label><input class="settings-input" type="text" id="addrStreet" placeholder="123 Independence Avenue" /></div>
+                <div class="settings-form-row">
+                  <div class="settings-form-group"><label>City</label><input class="settings-input" type="text" id="addrCity" placeholder="Accra" /></div>
+                  <div class="settings-form-group"><label>Region</label>
+                    <select class="settings-input" id="addrRegion">
+                      <option>Greater Accra</option><option>Ashanti</option><option>Western</option>
+                      <option>Eastern</option><option>Northern</option><option>Volta</option>
+                      <option>Central</option><option>Upper East</option><option>Upper West</option>
+                    </select>
+                  </div>
+                </div>
+                <button class="save-btn" onclick="saveAddress()">Save Address</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background:var(--bg2);border-top:1px solid var(--border);padding:32px 0;text-align:center;color:var(--muted);font-size:13px">
+    <div class="container">Hi<span style="color:var(--accent)">XeX</span> &nbsp;·&nbsp; © 2026 HiXeX Ghana 🇬🇭</div>
+  </footer>
+
+  <div id="toast-container"></div>
+  <div id="auth-overlay" onclick="if(event.target===this)closeAuth()">
+    <div class="auth-modal">
+      <button class="auth-close" onclick="closeAuth()">✕</button>
+      <div class="auth-tabs"><div class="auth-tab active" data-tab="login" onclick="switchAuthTab('login')">Sign In</div><div class="auth-tab" data-tab="register" onclick="switchAuthTab('register')">Create Account</div></div>
+      <div class="auth-panel active" id="panel-login">
+        <div class="auth-header"><div class="auth-logo">Hi<span>XeX</span></div><div class="auth-subtitle">Sign in to access settings.</div></div>
+        <div class="auth-alert" id="login-alert"><span>ℹ️</span><span class="alert-msg"></span></div>
+        <div class="auth-form-group"><label>Email</label><div class="auth-input-wrap"><span class="auth-input-icon">📧</span><input class="auth-input" type="email" id="login-email" placeholder="you@email.com" /></div><div class="auth-error-msg" id="login-em-err"></div></div>
+        <div class="auth-form-group"><label>Password</label><div class="auth-input-wrap"><span class="auth-input-icon">🔒</span><input class="auth-input" type="password" id="login-password" placeholder="Password" /><span class="auth-eye" id="login-eye" onclick="togglePw('login-eye','login-password')">👁️</span></div><div class="auth-error-msg" id="login-pw-err"></div></div>
+        <button class="auth-submit" id="login-btn" onclick="handleLogin()"><span class="btn-text">Sign In →</span><div class="btn-spinner"></div></button>
+      </div>
+      <div class="auth-panel" id="panel-register"><div class="auth-switch">Sign in instead? <span onclick="switchAuthTab('login')">Sign in</span></div></div>
+    </div>
+  </div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="auth.js"></script>
+  <script src="session.js"></script>
+  <script>
+    function showToast(type, message) {
+      var container = document.getElementById('toast-container');
+      var toast = document.createElement('div');
+      toast.className = 'toast ' + type;
+      toast.innerHTML = '<span class="toast-icon">' + (type === 'success' ? '✅' : '❌') + '</span><span>' + message + '</span>';
+      container.appendChild(toast);
+      setTimeout(function() { toast.style.cssText = 'opacity:0;transform:translateX(20px);transition:.3s'; setTimeout(function() { toast.remove(); }, 300); }, 3000);
+    }
+
+    function showPanel(name, el) {
+      document.querySelectorAll('.settings-panel').forEach(function(p) { p.classList.remove('active'); });
+      document.querySelectorAll('.settings-nav-item').forEach(function(n) { n.classList.remove('active'); });
+      var panel = document.getElementById('panel-' + name);
+      if (panel) panel.classList.add('active');
+      if (el) el.classList.add('active');
+    }
+
+    function loadUserData() {
+      if (!window.currentUser) return;
+      var u = window.currentUser;
+      var initials = (u.firstName[0] + u.lastName[0]).toUpperCase();
+      document.getElementById('avatarDisplay').textContent = initials;
+      document.getElementById('displayName').textContent   = u.firstName + ' ' + u.lastName;
+      document.getElementById('displayEmail').textContent  = u.email;
+      document.getElementById('editFirstName').value       = u.firstName;
+      document.getElementById('editLastName').value        = u.lastName;
+      document.getElementById('editEmail').value           = u.email;
+      document.getElementById('editPhone').value           = u.phone;
+      if (u.joinDate) {
+        document.getElementById('joinDate').textContent = new Date(u.joinDate).toLocaleDateString('en-GH', { year:'numeric', month:'long', day:'numeric' });
+      }
+      // Load saved address
+      var addr = JSON.parse(localStorage.getItem('hixex_address_' + u.email) || '{}');
+      if (addr.street)  document.getElementById('addrStreet').value = addr.street;
+      if (addr.city)    document.getElementById('addrCity').value   = addr.city;
+      if (addr.region)  document.getElementById('addrRegion').value = addr.region;
+    }
+
+    function saveProfile() {
+      var fn = document.getElementById('editFirstName').value.trim();
+      var ln = document.getElementById('editLastName').value.trim();
+      var ph = document.getElementById('editPhone').value.trim();
+      if (!fn || !ln) { showToast('error', 'First and last name are required.'); return; }
+      if (!ph)        { showToast('error', 'Phone number is required.'); return; }
+      // Update user in storage
+      var users = JSON.parse(localStorage.getItem('hixex_users') || '[]');
+      var idx   = users.findIndex(function(u) { return u.email === window.currentUser.email; });
+      if (idx !== -1) {
+        users[idx].firstName = fn;
+        users[idx].lastName  = ln;
+        users[idx].phone     = ph;
+        localStorage.setItem('hixex_users', JSON.stringify(users));
+        window.currentUser.firstName = fn;
+        window.currentUser.lastName  = ln;
+        window.currentUser.phone     = ph;
+        localStorage.setItem('hixex_session', JSON.stringify(window.currentUser));
+      }
+      loadUserData();
+      updateNavForUser();
+      showToast('success', 'Profile updated successfully! ✅');
+    }
+
+    function changePassword() {
+      var curPw = document.getElementById('curPw').value;
+      var newPw = document.getElementById('newPw').value;
+      var cfPw  = document.getElementById('cfPw').value;
+      if (!curPw || !newPw || !cfPw) { showToast('error', 'Please fill in all password fields.'); return; }
+      var users = JSON.parse(localStorage.getItem('hixex_users') || '[]');
+      var user  = users.find(function(u) { return u.email === window.currentUser.email; });
+      if (!user || user.password !== btoa(curPw)) { showToast('error', 'Current password is incorrect.'); return; }
+      if (newPw.length < 8) { showToast('error', 'New password must be at least 8 characters.'); return; }
+      if (newPw !== cfPw)   { showToast('error', 'New passwords do not match.'); return; }
+      var idx = users.indexOf(user);
+      users[idx].password = btoa(newPw);
+      localStorage.setItem('hixex_users', JSON.stringify(users));
+      window.currentUser.password = btoa(newPw);
+      localStorage.setItem('hixex_session', JSON.stringify(window.currentUser));
+      document.getElementById('curPw').value = '';
+      document.getElementById('newPw').value = '';
+      document.getElementById('cfPw').value  = '';
+      showToast('success', 'Password changed successfully! 🔒');
+    }
+
+    function saveAddress() {
+      var addr = {
+        street: document.getElementById('addrStreet').value.trim(),
+        city:   document.getElementById('addrCity').value.trim(),
+        region: document.getElementById('addrRegion').value,
+      };
+      localStorage.setItem('hixex_address_' + window.currentUser.email, JSON.stringify(addr));
+      showToast('success', 'Address saved! ✅');
+    }
+
+    function togglePref(el) {
+      el.classList.toggle('on');
+    }
+
+    function deleteAccount() {
+      if (!confirm('Are you sure you want to permanently delete your account? This cannot be undone.')) return;
+      var users = JSON.parse(localStorage.getItem('hixex_users') || '[]');
+      users = users.filter(function(u) { return u.email !== window.currentUser.email; });
+      localStorage.setItem('hixex_users', JSON.stringify(users));
+      localStorage.removeItem('hixex_session');
+      localStorage.removeItem('hixex_wishlist');
+      window.currentUser = null;
+      showToast('success', 'Account deleted. Yaa da yie! 🇬🇭');
+      setTimeout(function() { window.location.href = 'index.html'; }, 1500);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      // session.js handles session restore — loadUserData() is called automatically
+      // This handles the case where session.js already ran
+      if (window.currentUser) {
+        loadUserData();
+      }
+    });
+  </script>
+</body>
+</html>

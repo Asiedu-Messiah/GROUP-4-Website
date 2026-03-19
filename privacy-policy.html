@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HiXeX Ghana — Privacy Policy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Policy page specific styles */
+    .policy-hero {
+      background: linear-gradient(135deg, var(--bg2), var(--bg3));
+      padding: 60px 0 40px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .policy-hero h1 {
+      font-family: var(--font-d);
+      font-weight: 900;
+      font-size: clamp(36px, 5vw, 52px);
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    
+    .policy-hero h1 span {
+      color: var(--accent);
+    }
+    
+    .policy-hero p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .policy-container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+    
+    .policy-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 30px;
+    }
+    
+    .data-collection-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin: 30px 0;
+    }
+    
+    .data-item {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    
+    .data-item .icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    
+    .data-item .title {
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    
+    .data-item .desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    
+    .consent-box {
+      background: rgba(212,175,55,0.05);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .consent-box .icon {
+      font-size: 32px;
+    }
+    
+    .consent-box .content {
+      flex: 1;
+    }
+    
+    .consent-box .title {
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    
+    .consent-box .desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    
+    .gdpr-badge {
+      display: inline-block;
+      background: rgba(46,125,50,0.1);
+      border: 1px solid var(--success);
+      color: var(--success);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-right: 8px;
+    }
+    
+    @media (max-width: 768px) {
+      .data-collection-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NOTIFICATION BAR ── -->
+  <div id="notif-bar">
+    🇬🇭 Free Shipping in Ghana on Orders Above GHS 500 &nbsp;|&nbsp; Use code <strong>GHANA50</strong> for GHS 50 off your first order
+    <button onclick="this.parentElement.style.display='none'">✕</button>
+  </div>
+
+  <!-- ── NAVBAR ── -->
+  <header>
+    <nav class="container">
+      <div class="nav-logo">Hi<span>XeX</span></div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#products">Shop</a>
+        <a href="index.html#deal">Deals</a>
+        <a href="index.html#marketing">About</a>
+        <a href="index.html#security">Security</a>
+        <a href="index.html#newsletter">Contact</a>
+      </div>
+      <div class="nav-search">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Search fashion..." />
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" onclick="showToast('success','Wishlist feature coming soon!')" title="Wishlist">🤍</button>
+        <button class="icon-btn" onclick="window.location.href='index.html#cart'" title="Cart">
+          🛒<span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="btn btn-primary btn-auth-out" id="auth-nav-btn" onclick="openAuth('login')">Sign In</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ── POLICY HERO ── -->
+    <section class="policy-hero">
+      <div class="container">
+        <h1>Privacy <span>Policy</span></h1>
+        <p>How we protect and handle your personal information</p>
+      </div>
+    </section>
+
+    <div class="policy-container">
+      <div class="policy-card">
+        <div class="policy-last-updated">
+          Last Updated: March 15, 2025
+        </div>
+
+        <!-- Introduction -->
+        <div class="policy-section">
+          <h2><span>📋</span> Our Commitment to Privacy</h2>
+          <p>At HiXeX, your privacy is our priority. We are committed to protecting your personal information and being transparent about how we collect, use, and safeguard your data. This policy applies to all customers in Ghana and internationally.</p>
+          
+          <div style="display:flex;gap:10px;margin-top:15px;">
+            <span class="gdpr-badge">🇬🇭 Data Protection Act (Ghana)</span>
+            <span class="gdpr-badge">🌍 GDPR Compliant</span>
+          </div>
+        </div>
+
+        <!-- Information We Collect -->
+        <div class="policy-section">
+          <h2><span>📊</span> Information We Collect</h2>
+          
+          <div class="data-collection-grid">
+            <div class="data-item">
+              <div class="icon">👤</div>
+              <div class="title">Personal Information</div>
+              <div class="desc">Name, email address, phone number, delivery address (required for orders)</div>
+            </div>
+            <div class="data-item">
+              <div class="icon">💳</div>
+              <div class="title">Payment Information</div>
+              <div class="desc">MoMo transaction IDs, card tokens (we never store full card numbers)</div>
+            </div>
+            <div class="data-item">
+              <div class="icon">📱</div>
+              <div class="title">Device Information</div>
+              <div class="desc">IP address, browser type, device identifiers for security</div>
+            </div>
+            <div class="data-item">
+              <div class="icon">🛍️</div>
+              <div class="title">Order History</div>
+              <div class="desc">Items purchased, returns, exchanges, preferences</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- How We Use Your Information -->
+        <div class="policy-section">
+          <h2><span>⚙️</span> How We Use Your Information</h2>
+          
+          <ul>
+            <li><strong>Order Processing:</strong> To process and deliver your orders, send tracking updates via SMS</li>
+            <li><strong>Customer Support:</strong> To respond to your inquiries and resolve issues</li>
+            <li><strong>Personalization:</strong> To recommend products you might like based on your browsing</li>
+            <li><strong>Security:</strong> To detect and prevent fraud, verify your identity</li>
+            <li><strong>Marketing:</strong> To send you promotional emails (only with your permission)</li>
+            <li><strong>Legal Compliance:</strong> To comply with Ghanaian laws and regulations</li>
+          </ul>
+        </div>
+
+        <!-- Consent -->
+        <div class="policy-section">
+          <h2><span>✅</span> Your Consent</h2>
+          
+          <div class="consent-box">
+            <div class="icon">👍</div>
+            <div class="content">
+              <div class="title">By using HiXeX, you consent to our privacy practices</div>
+              <div class="desc">You can withdraw consent at any time by contacting us</div>
+            </div>
+          </div>
+          
+          <p><strong>Marketing Communications:</strong> We only send promotional emails if you opt-in. You can unsubscribe at any time using the link in every email.</p>
+        </div>
+
+        <!-- Data Protection -->
+        <div class="policy-section">
+          <h2><span>🔒</span> How We Protect Your Data</h2>
+          
+          <ul>
+            <li><strong>Encryption:</strong> All data is encrypted using 256-bit SSL/TLS</li>
+            <li><strong>Access Control:</strong> Strict internal access controls - only necessary staff can view customer data</li>
+            <li><strong>Regular Audits:</strong> Security audits and penetration testing</li>
+            <li><strong>Data Minimization:</strong> We only collect what we need</li>
+            <li><strong>Secure Storage:</strong> Encrypted databases with regular backups</li>
+          </ul>
+          
+          <div class="policy-note">
+            <p><strong>Ghana-Specific Protection:</strong> Your data is stored on servers that comply with Ghana's Data Protection Act (Act 843).</p>
+          </div>
+        </div>
+
+        <!-- Data Sharing -->
+        <div class="policy-section">
+          <h2><span>🔄</span> Do We Share Your Information?</h2>
+          
+          <p>We do not sell your personal information. We only share data when necessary:</p>
+          
+          <table class="policy-table">
+            <thead>
+              <tr>
+                <th>Recipient</th>
+                <th>Purpose</th>
+                <th>Data Shared</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Delivery Partners</td>
+                <td>Shipping orders</td>
+                <td>Name, phone, address</td>
+              </tr>
+              <tr>
+                <td>Payment Processors</td>
+                <td>Processing payments</td>
+                <td>Transaction details (no PIN)</td>
+              </tr>
+              <tr>
+                <td>Telecom Networks</td>
+                <td>MoMo transactions</td>
+                <td>Phone number, amount</td>
+              </tr>
+              <tr>
+                <td>Legal Authorities</td>
+                <td>When required by law</td>
+                <td>As required by law</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Your Rights -->
+        <div class="policy-section">
+          <h2><span>⚖️</span> Your Rights Under Ghanaian Law</h2>
+          
+          <p>Under Ghana's Data Protection Act, you have the right to:</p>
+          
+          <ul>
+            <li><strong>Access:</strong> Request a copy of your personal data</li>
+            <li><strong>Rectification:</strong> Correct inaccurate information</li>
+            <li><strong>Erasure:</strong> Request deletion of your data ("right to be forgotten")</li>
+            <li><strong>Restriction:</strong> Limit how we use your data</li>
+            <li><strong>Portability:</strong> Receive your data in a portable format</li>
+            <li><strong>Objection:</strong> Object to marketing communications</li>
+          </ul>
+          
+          <p>To exercise these rights, email <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ee9e9c87988f8d97ae8687968b96c08d8183">[email&#160;protected]</a></strong> or call <strong>020 123 4567</strong>.</p>
+        </div>
+
+        <!-- Cookies -->
+        <div class="policy-section">
+          <h2><span>🍪</span> Cookie Policy</h2>
+          
+          <p>HiXeX uses cookies to improve your browsing experience:</p>
+          
+          <ul>
+            <li><strong>Essential Cookies:</strong> Required for shopping cart and login functionality</li>
+            <li><strong>Analytics Cookies:</strong> Help us understand how visitors use our site</li>
+            <li><strong>Preference Cookies:</strong> Remember your settings and preferences</li>
+          </ul>
+          
+          <p>You can disable cookies in your browser settings, but some site features may not work properly.</p>
+        </div>
+
+        <!-- Children's Privacy -->
+        <div class="policy-section">
+          <h2><span>🧒</span> Children's Privacy</h2>
+          <p>HiXeX does not knowingly collect information from children under 13. If you believe a child has provided us with personal information, please contact us immediately.</p>
+        </div>
+
+        <!-- Changes to Policy -->
+        <div class="policy-section">
+          <h2><span>📅</span> Changes to This Policy</h2>
+          <p>We may update this privacy policy occasionally. We will notify you of significant changes via email or a notice on our website. The "Last Updated" date at the top reflects the latest version.</p>
+        </div>
+
+        <!-- Contact -->
+        <div class="policy-section">
+          <h2><span>📞</span> Contact Our Data Protection Officer</h2>
+          
+          <div class="contact-options">
+            <div class="contact-option" onclick="showToast('success','Emailing DPO...')">
+              <div class="emoji">📧</div>
+              <div class="title">Email DPO</div>
+              <div class="detail"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="98fce8f7d8f0f1e0fde0b6fbf7f5">[email&#160;protected]</a></div>
+            </div>
+            <div class="contact-option" onclick="showToast('success','Calling DPO...')">
+              <div class="emoji">📞</div>
+              <div class="title">Phone</div>
+              <div class="detail">020 123 4567</div>
+            </div>
+            <div class="contact-option" onclick="showToast('success','Opening contact form')">
+              <div class="emoji">📝</div>
+              <div class="title">Contact Form</div>
+              <div class="detail">hixex.com/contact</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-name">Hi<span>XeX</span></div>
+          <p class="footer-desc">Ghana's premier online destination for authentic fashion. Supporting local artisans, preserving heritage, and delivering quality with modern e-commerce.</p>
+          <div class="footer-social">
+            <a class="social-link" href="#">📘</a>
+            <a class="social-link" href="#">📸</a>
+            <a class="social-link" href="#">🐦</a>
+            <a class="social-link" href="#">📱</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="index.html#products">Men's Collection</a>
+          <a href="index.html#products">Women's Collection</a>
+          <a href="index.html#products">Kids</a>
+          <a href="index.html#products">Accessories</a>
+          <a href="index.html#deal">Sale</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="index.html#marketing">About HiXeX</a>
+          <a href="#">Our Artisans</a>
+          <a href="index.html#marketing">7Ps Strategy</a>
+          <a href="#">Affiliate Program</a>
+          <a href="#">Press & Media</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="track-my-order.html">Track My Order</a>
+          <a href="returns-policy.html">Returns Policy</a>
+          <a href="payment-security.html">Payment Security</a>
+          <a href="privacy-policy.html" style="color:var(--accent);">Privacy Policy</a>
+          <a href="contact-us.html">Contact Us</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2025 HiXeX Ghana. All rights reserved. · Secured by SSL / SET Protocol</div>
+        <div class="footer-payments">
+          <div class="payment-icon">MOMO</div>
+          <div class="payment-icon">MTN</div>
+          <div class="payment-icon">VODA</div>
+          <div class="payment-icon">AIRTEL</div>
+          <div class="payment-icon">VISA</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── TOAST CONTAINER ── -->
+  <div id="toast-container"></div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    function showToast(type, message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.innerHTML = `
+        <span class="toast-icon">${type === 'success' ? '✅' : '❌'}</span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+ 

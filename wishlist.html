@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wishlist — HiXeX Ghana</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="auth.css" />
+  <style>
+    .page-hero { padding:80px 0 48px; text-align:center; position:relative; }
+    .page-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,175,55,.1), transparent 70%); }
+    .page-hero h1 { font-family:var(--font-d); font-weight:900; font-size:clamp(40px,7vw,80px); color:var(--white); position:relative; }
+    .page-hero h1 span { color:var(--accent); }
+    .wishlist-section { padding:0 0 100px; }
+    .empty-state { text-align:center; padding:80px 20px; color:var(--muted); }
+    .empty-icon { font-size:72px; margin-bottom:20px; }
+    .empty-title { font-family:var(--font-d); font-weight:700; font-size:28px; color:var(--white); margin-bottom:12px; }
+    .wish-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:24px; }
+    .wish-card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:.3s; position:relative; }
+    .wish-card:hover { border-color:var(--accent); transform:translateY(-4px); box-shadow:0 12px 40px rgba(212,175,55,.08); }
+    .wish-img { aspect-ratio:1; background:var(--bg3); display:flex; align-items:center; justify-content:center; overflow:hidden; cursor:pointer; }
+    .wish-img img { width:100%; height:100%; object-fit:contain; padding:16px; transition:transform .3s; }
+    .wish-card:hover .wish-img img { transform:scale(1.05); }
+    .wish-body { padding:16px 18px; }
+    .wish-brand { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+    .wish-name { font-family:var(--font-d); font-weight:700; font-size:18px; color:var(--white); margin:4px 0 8px; }
+    .wish-price { font-family:var(--font-d); font-weight:700; font-size:22px; color:var(--accent); margin-bottom:12px; }
+    .wish-actions { display:flex; gap:8px; }
+    .wish-remove { width:38px; height:38px; background:var(--bg3); border:1.5px solid var(--border); border-radius:8px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:16px; transition:.2s; flex-shrink:0; }
+    .wish-remove:hover { border-color:var(--accent2); }
+    .wish-add { flex:1; background:var(--accent); color:#000; font-family:var(--font-d); font-weight:700; font-size:14px; padding:10px; border-radius:8px; border:none; cursor:pointer; transition:.2s; }
+    .wish-add:hover { background:#e6c200; }
+    .wish-count { font-family:var(--font-d); font-weight:700; font-size:14px; color:var(--muted); margin-bottom:24px; }
+    .wish-count span { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <div id="notif-bar">🇬🇭 Free Shipping on Orders Above GHS 500 &nbsp;|&nbsp; Code <strong>GHANA50</strong> for GHS 50 off<button onclick="this.parentElement.style.display='none'">✕</button></div>
+  <header>
+    <nav class="container">
+      <a class="nav-logo" href="index.html">Hi<span>XeX</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a><a href="index.html#products">Shop</a><a href="index.html#deal">Deals</a>
+      </div>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline">← Back to Shop</a>
+        <button class="btn btn-primary btn-auth-out" id="auth-nav-btn" onclick="openAuth('login')">Sign In</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-label">Saved for Later</div>
+        <h1>My <span>Wishlist</span></h1>
+      </div>
+    </section>
+    <section class="wishlist-section">
+      <div class="container">
+        <div id="wishlistContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background:var(--bg2);border-top:1px solid var(--border);padding:32px 0;text-align:center;color:var(--muted);font-size:13px">
+    <div class="container">Hi<span style="color:var(--accent)">XeX</span> &nbsp;·&nbsp; © 2026 HiXeX Ghana 🇬🇭</div>
+  </footer>
+
+  <!-- Cart Overlay (needed for addToCart) -->
+  <div id="cart-overlay" onclick="closeCart()"></div>
+  <div id="cart-drawer">
+    <div class="cart-header"><h3>🛒 Your Cart (GHS)</h3><button class="close-btn" onclick="closeCart()">✕</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div>
+        <div class="cart-row"><span>Subtotal</span><span id="cartSubtotal">GHS 0.00</span></div>
+        <div class="cart-row"><span>Shipping</span><span id="cartShipping">GHS 30.00</span></div>
+        <div class="cart-row"><span>VAT (12.5%)</span><span id="cartTax">GHS 0.00</span></div>
+        <div class="cart-row total"><span>Total</span><span id="cartTotal">GHS 0.00</span></div>
+      </div>
+      <button class="cart-checkout-btn" onclick="closeCart();window.location.href='index.html'">Go to Checkout →</button>
+    </div>
+  </div>
+  <div id="toast-container"></div>
+  <div id="auth-overlay" onclick="if(event.target===this)closeAuth()">
+    <div class="auth-modal">
+      <button class="auth-close" onclick="closeAuth()">✕</button>
+      <div class="auth-tabs"><div class="auth-tab active" data-tab="login" onclick="switchAuthTab('login')">Sign In</div><div class="auth-tab" data-tab="register" onclick="switchAuthTab('register')">Create Account</div></div>
+      <div class="auth-panel active" id="panel-login">
+        <div class="auth-header"><div class="auth-logo">Hi<span>XeX</span></div><div class="auth-subtitle">Sign in to view your wishlist.</div></div>
+        <div class="auth-alert" id="login-alert"><span>ℹ️</span><span class="alert-msg"></span></div>
+        <div class="auth-form-group"><label>Email</label><div class="auth-input-wrap"><span class="auth-input-icon">📧</span><input class="auth-input" type="email" id="login-email" placeholder="you@email.com" /></div><div class="auth-error-msg" id="login-em-err"></div></div>
+        <div class="auth-form-group"><label>Password</label><div class="auth-input-wrap"><span class="auth-input-icon">🔒</span><input class="auth-input" type="password" id="login-password" placeholder="Password" /><span class="auth-eye" id="login-eye" onclick="togglePw('login-eye','login-password')">👁️</span></div><div class="auth-error-msg" id="login-pw-err"></div></div>
+        <button class="auth-submit" id="login-btn" onclick="handleLogin()"><span class="btn-text">Sign In →</span><div class="btn-spinner"></div></button>
+      </div>
+      <div class="auth-panel" id="panel-register"><div class="auth-switch">Sign in instead? <span onclick="switchAuthTab('login')">Sign in</span></div></div>
+    </div>
+  </div>
+
+  <script src="products.js"></script>
+  <script src="cart.js"></script>
+  <script src="auth.js"></script>
+  <script src="session.js"></script>
+  <script>
+    var cart = [];
+    function showToast(type, message) {
+      var container = document.getElementById('toast-container');
+      var toast = document.createElement('div');
+      toast.className = 'toast ' + type;
+      toast.innerHTML = '<span class="toast-icon">' + (type === 'success' ? '✅' : '❌') + '</span><span>' + message + '</span>';
+      container.appendChild(toast);
+      setTimeout(function() { toast.style.cssText = 'opacity:0;transform:translateX(20px);transition:.3s'; setTimeout(function() { toast.remove(); }, 300); }, 3000);
+    }
+
+    function removeFromWishlist(id) {
+      var list = getWishlist();
+      var idx  = list.indexOf(id);
+      if (idx !== -1) { list.splice(idx, 1); saveWishlist(list); }
+      renderWishlist();
+      showToast('success', 'Removed from wishlist.');
+    }
+
+    function addToCartFromWish(id) {
+      addToCart(id);
+    }
+
+    function renderWishlist() {
+      var list      = getWishlist();
+      var container = document.getElementById('wishlistContainer');
+      if (!list.length) {
+        container.innerHTML = '<div class="empty-state"><div class="empty-icon">🤍</div><div class="empty-title">Your wishlist is empty</div><p style="margin-bottom:28px">Save items you love — they\'ll wait right here.</p><a href="index.html#products" class="btn btn-primary">Browse Products →</a></div>';
+        return;
+      }
+      container.innerHTML =
+        '<div class="wish-count"><span>' + list.length + '</span> item' + (list.length !== 1 ? 's' : '') + ' saved</div>' +
+        '<div class="wish-grid">' +
+        list.map(function(id) {
+          var p = products[id];
+          if (!p) return '';
+          return '<div class="wish-card">' +
+            '<div class="wish-img" onclick="window.location.href=\'index.html\'">' +
+              '<img src="' + p.image + '" alt="' + p.name + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'" />' +
+              '<span style="display:none;font-size:56px;align-items:center;justify-content:center;width:100%;height:100%">' + p.emoji + '</span>' +
+            '</div>' +
+            '<div class="wish-body">' +
+              '<div class="wish-brand">' + p.brand + '</div>' +
+              '<div class="wish-name">' + p.name + '</div>' +
+              '<div class="wish-price">GHS ' + p.price.toFixed(2) + (p.original ? ' <s style="font-size:14px;color:var(--muted)">GHS ' + p.original.toFixed(2) + '</s>' : '') + '</div>' +
+              '<div class="wish-actions">' +
+                '<button class="wish-remove" onclick="removeFromWishlist(' + id + ')" title="Remove from wishlist">🗑️</button>' +
+                '<button class="wish-add" onclick="addToCartFromWish(' + id + ')">🛒 Add to Cart</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('') +
+        '</div>';
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      var saved = localStorage.getItem('hixex_session');
+      if (saved) {
+        try { window.currentUser = JSON.parse(saved); updateNavForUser(); } catch(e) {}
+      }
+      renderWishlist();
+    });
+  </script>
+</body>
+</html>

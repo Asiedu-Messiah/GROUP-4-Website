@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7Ps Strategy — HiXeX Ghana</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="auth.css" />
+  <style>
+    /* ── Page Hero ── */
+    .page-hero {
+      position: relative;
+      padding: 100px 0 80px;
+      overflow: hidden;
+      text-align: center;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,175,55,.12), transparent 70%);
+    }
+    .page-hero h1 {
+      font-family: var(--font-d);
+      font-weight: 900;
+      font-size: clamp(48px, 8vw, 100px);
+      line-height: 1;
+      color: var(--white);
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .page-hero h1 span { color: var(--accent); }
+    .page-hero p {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.7;
+      position: relative;
+    }
+
+    /* ── Intro Framework Box ── */
+    .framework-box {
+      background: linear-gradient(135deg, rgba(212,175,55,.08), rgba(212,175,55,.02));
+      border: 1px solid rgba(212,175,55,.3);
+      border-radius: 20px;
+      padding: 40px 48px;
+      margin: 60px 0 80px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .framework-box-left {
+      text-align: center;
+    }
+    .framework-big {
+      font-family: var(--font-d);
+      font-weight: 900;
+      font-size: 88px;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .framework-label {
+      font-family: var(--font-d);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+    .framework-box-right p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    /* ── P Cards ── */
+    .ps-section { padding: 0 0 100px; }
+    .p-card {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 40px;
+      margin-bottom: 24px;
+      transition: .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .p-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: var(--accent);
+      border-radius: 20px 0 0 20px;
+    }
+    .p-card:hover {
+      border-color: rgba(212,175,55,.4);
+      transform: translateX(4px);
+      box-shadow: 0 8px 40px rgba(212,175,55,.06);
+    }
+    .p-number {
+      width: 80px;
+      height: 80px;
+      border-radius: 16px;
+      background: rgba(212,175,55,.1);
+      border: 2px solid rgba(212,175,55,.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .p-num-val {
+      font-family: var(--font-d);
+      font-weight: 900;
+      font-size: 28px;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .p-num-label {
+      font-size: 10px;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: .08em;
+    }
+    .p-content {}
+    .p-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .p-icon { font-size: 28px; }
+    .p-title {
+      font-family: var(--font-d);
+      font-weight: 900;
+      font-size: 28px;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .p-tagline {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+    .p-desc { color: var(--muted); font-size: 14px; line-height: 1.8; margin-bottom: 18px; }
+    .p-bullets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .p-bullet {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .p-bullet::before {
+      content: '◆';
+      color: var(--accent);
+      font-size: 8px;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    /* ── Summary Table ── */
+    .summary-section { padding: 80px 0; border-top: 1px solid var(--border); }
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 40px;
+    }
+    .summary-table thead tr {
+      background: rgba(212,175,55,.08);
+      border-bottom: 2px solid var(--accent);
+    }
+    .summary-table th {
+      text-align: left;
+      padding: 16px 20px;
+      font-family: var(--font-d);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .summary-table td {
+      padding: 16px 20px;
+      font-size: 14px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .summary-table tr:hover td { background: rgba(212,175,55,.02); }
+    .summary-table td:first-child {
+      font-family: var(--font-d);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--white);
+    }
+    .summary-table td:nth-child(2) { color: var(--accent); font-weight: 500; }
+
+    @media (max-width: 768px) {
+      .p-card { grid-template-columns: 1fr; gap: 16px; padding: 28px; }
+      .p-bullets { grid-template-columns: 1fr; }
+      .framework-box { grid-template-columns: 1fr; text-align: center; padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NOTIFICATION BAR ── -->
+  <div id="notif-bar">
+    🇬🇭 Free Shipping in Ghana on Orders Above GHS 500 &nbsp;|&nbsp; Use code <strong>GHANA50</strong> for GHS 50 off your first order
+    <button onclick="this.parentElement.style.display='none'">✕</button>
+  </div>
+
+  <!-- ── NAVBAR ── -->
+  <header>
+    <nav class="container">
+      <a class="nav-logo" href="index.html">Hi<span>XeX</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#products">Shop</a>
+        <a href="index.html#deal">Deals</a>
+        <a class="active" href="about-hixex.html">About</a>
+        <a href="index.html#security">Security</a>
+        <a href="index.html#newsletter">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline">← Back to Shop</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ── HERO ── -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-label">Marketing Framework · E-Business II</div>
+        <h1>The <span>7Ps</span> Strategy</h1>
+        <p>How HiXeX applies the Extended Marketing Mix to build Ghana's most trusted fashion e-commerce brand.</p>
+      </div>
+    </section>
+
+    <!-- ── FRAMEWORK INTRO ── -->
+    <div class="container">
+      <div class="framework-box">
+        <div class="framework-box-left">
+          <div class="framework-big">7Ps</div>
+          <div class="framework-label">Marketing Mix</div>
+        </div>
+        <div class="framework-box-right">
+          <p>The 7Ps of Marketing is an extended version of the classic 4Ps framework (Product, Price, Place, Promotion) with three additional elements critical for service-based and e-commerce businesses: People, Process, and Physical Evidence.</p>
+          <p>HiXeX applies all seven Ps deliberately to deliver a premium, culturally-rooted fashion experience to customers across Ghana and beyond — blending traditional Ghanaian craft with modern digital commerce.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── THE 7 Ps ── -->
+    <section class="ps-section">
+      <div class="container">
+
+        <!-- P1: Product -->
+        <div class="p-card">
+          <div class="p-number"><div class="p-num-val">P1</div><div class="p-num-label">PRODUCT</div></div>
+          <div class="p-content">
+            <div class="p-header">
+              <span class="p-icon">👕</span>
+              <div class="p-title">Product</div>
+            </div>
+            <div class="p-tagline">"Authentic Ghanaian fashion, crafted for global appeal."</div>
+            <div class="p-desc">HiXeX offers a curated catalogue of handcrafted Ghanaian clothing and accessories — including Kente print dresses, Fugu (Agbada) sets, Batik blouses, Adinkra t-shirts, and woven scarves. Every item is sourced directly from vetted Ghanaian artisans, ensuring cultural authenticity and premium quality. Products span multiple categories: Men, Women, Kids, Unisex, and Accessories — serving a broad demographic while maintaining a cohesive brand identity rooted in Ghanaian heritage.</div>
+            <div class="p-bullets">
+              <div class="p-bullet">100% authentic Ghanaian craftsmanship</div>
+              <div class="p-bullet">12-point quality inspection on every item</div>
+              <div class="p-bullet">12 product categories across all demographics</div>
+              <div class="p-bullet">Seasonal collections tied to Ghanaian festivals</div>
+              <div class="p-bullet">Unique pieces — no two batik items identical</div>
+              <div class="p-bullet">Eco-friendly packaging and natural dyes</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- P2: Price -->
+        <div class="p-card">
+          <div class="p-number"><div class="p-num-val">P2</div><div class="p-num-label">PRICE</div></div>
+          <div class="p-content">
+            <div class="p-header">
+              <span class="p-icon">💰</span>
+              <div class="p-title">Price</div>
+            </div>
+            <div class="p-tagline">"Premium value, Ghanaian accessibility."</div>
+            <div class="p-desc">HiXeX uses a value-based pricing strategy — prices reflect the skilled labour, cultural significance, and material quality of each item, not just production cost. Prices range from GHS 89.99 (accessories) to GHS 1,299.99 (premium Fugu sets). A tiered discount structure (sale items, seasonal codes, and the GHANA50 welcome code) ensures accessibility without undermining brand prestige. Free shipping on orders above GHS 500 incentivises higher basket values.</div>
+            <div class="p-bullets">
+              <div class="p-bullet">Value-based pricing strategy</div>
+              <div class="p-bullet">GHS 89.99 – GHS 1,299.99 price range</div>
+              <div class="p-bullet">Free shipping above GHS 500</div>
+              <div class="p-bullet">Seasonal discount campaigns (GHANA50)</div>
+              <div class="p-bullet">12.5% VAT transparently included at checkout</div>
+              <div class="p-bullet">Artisans paid 40%+ above market rate</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- P3: Place -->
+        <div class="p-card">
+          <div class="p-number"><div class="p-num-val">P3</div><div class="p-num-label">PLACE</div></div>
+          <div class="p-content">
+            <div class="p-header">
+              <span class="p-icon">📍</span>
+              <div class="p-title">Place</div>
+            </div>
+            <div class="p-tagline">"Buy from anywhere — delivered with Ghanaian pride."</div>
+            <div class="p-desc">HiXeX operates as a digital-first e-commerce platform accessible via web and mobile. Products are shipped nationwide in Ghana (2–3 days outside Accra, same-day within Accra) and internationally to the UK, USA, and Canada. The supply chain connects artisan workshops in Accra, Kumasi, Tamale, Bolgatanga, and the Volta Region to a central logistics hub in Accra, enabling efficient, trackable fulfilment.</div>
+            <div class="p-bullets">
+              <div class="p-bullet">Web + mobile e-commerce platform</div>
+              <div class="p-bullet">Same-day delivery in Accra</div>
+              <div class="p-bullet">Nationwide 2–3 day delivery</div>
+              <div class="p-bullet">International shipping (UK, USA, Canada)</div>
+              <div class="p-bullet">Real-time order tracking (HX tracking codes)</div>
+              <div class="p-bullet">Artisan network across 6 Ghanaian regions</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- P4: Promotion -->
+        <div class="p-card">
+          <div class="p-number"><div class="p-num-val">P4</div><div class="p-num-label">PROMOTION</div></div>
+          <div class="p-content">
+            <div class="p-header">
+              <span class="p-icon">📣</span>
+              <div class="p-title">Promotion</div>
+            </div>
+            <div class="p-tagline">"Cultural storytelling meets digital marketing."</div>
+            <div class="p-desc">HiXeX uses a multi-channel promotional approach centred on cultural pride and community storytelling. This includes social media campaigns showcasing artisan stories, influencer partnerships with Ghanaian fashion bloggers, an email newsletter (with a welcome discount incentive), seasonal Deal of the Day campaigns with countdown timers, and a structured affiliate programme that turns customers into brand ambassadors.</div>
+            <div class="p-bullets">
+              <div class="p-bullet">Social media: Instagram, TikTok, Twitter/X</div>
+              <div class="p-bullet">Artisan storytelling content series</div>
+              <div class="p-bullet">Influencer & affiliate partnership programme</div>
+              <div class="p-bullet">Email newsletter with GHS 50 welcome offer</div>
+              <div class="p-bullet">Deal of the Day with live countdown timer</div>
+              <div class="p-bullet">Google & Meta paid advertising campaigns</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- P5: People -->
+        <div class="p-card">
+          <div class="p-number"><div class="p-num-val">P5</div><div class="p-num-label">PEOPLE</div></div>
+          <div class="p-content">
+            <div class="p-header">
+              <span class="p-icon">👥</span>
+              <div class="p-title">People</div>
+            </div>
+            <div class="p-tagline">"Our community is our greatest asset."</div>
+            <div class="p-desc">The HiXeX experience is shaped by three groups of people: our 50+ certified artisan partners who create the products, our internal team who curate, market, and support, and our customers who champion African fashion. We invest in artisan development training, fair wages, and a customer-first support culture. A logged-in user experience ensures personalised, secure interactions for every customer.</div>
+            <div class="p-bullets">
+              <div class="p-bullet">50+ certified artisan partners</div>
+              <div class="p-bullet">Artisan Development Fund (5% per sale)</div>
+              <div class="p-bullet">Responsive customer support team</div>
+              <div class="p-bullet">Personalised logged-in shopping experience</div>
+              <div class="p-bullet">Customer loyalty & wishlist features</div>
+              <div class="p-bullet">Community-driven product curation</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- P6: Process -->
+        <div class="p-card">
+          <div class="p-number"><div class="p-num-val">P6</div><div class="p-num-label">PROCESS</div></div>
+          <div class="p-content">
+            <div class="p-header">
+              <span class="p-icon">⚙️</span>
+              <div class="p-title">Process</div>
+            </div>
+            <div class="p-tagline">"Seamless from browse to delivery."</div>
+            <div class="p-desc">The HiXeX purchasing journey is meticulously designed for ease and security. Customers can browse by category or search, view detailed product modals with specifications, add to cart, and complete checkout with Mobile Money (MTN MoMo, Vodafone Cash, AirtelTigo) or card — all within a secure, authenticated session. Order tracking with unique HX codes provides post-purchase transparency.</div>
+            <div class="p-bullets">
+              <div class="p-bullet">Secure user authentication (login/register)</div>
+              <div class="p-bullet">Streamlined 3-step checkout flow</div>
+              <div class="p-bullet">Mobile Money + card payment integration</div>
+              <div class="p-bullet">12.5% VAT auto-calculated at checkout</div>
+              <div class="p-bullet">Unique HX tracking number per order</div>
+              <div class="p-bullet">12-step artisan quality control process</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- P7: Physical Evidence -->
+        <div class="p-card">
+          <div class="p-number"><div class="p-num-val">P7</div><div class="p-num-label">PHYSICAL EVIDENCE</div></div>
+          <div class="p-content">
+            <div class="p-header">
+              <span class="p-icon">🏆</span>
+              <div class="p-title">Physical Evidence</div>
+            </div>
+            <div class="p-tagline">"Every touchpoint tells the story of quality."</div>
+            <div class="p-desc">In e-commerce, physical evidence encompasses everything that builds trust before and after purchase. For HiXeX this includes: the premium gold-themed website design, product photography with real artisan images, verified customer reviews (averaged 4.7+ stars), SSL-secured checkout, Ghana Flag authenticity branding, eco-friendly packaging with an artisan story card inside every order, and real tracking numbers that confirm our delivery commitments.</div>
+            <div class="p-bullets">
+              <div class="p-bullet">Premium gold & black brand aesthetic</div>
+              <div class="p-bullet">Real artisan photography and storytelling</div>
+              <div class="p-bullet">1,248+ verified customer reviews</div>
+              <div class="p-bullet">SSL-secured, trust-badged checkout</div>
+              <div class="p-bullet">Biodegradable packaging + artisan story card</div>
+              <div class="p-bullet">Ghana Flag authentication mark on all products</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── SUMMARY TABLE ── -->
+    <section class="summary-section">
+      <div class="container">
+        <div class="section-label">Quick Reference</div>
+        <h2 class="section-title">7Ps <span style="color:var(--accent)">Summary</span></h2>
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>P</th>
+              <th>Focus</th>
+              <th>HiXeX Application</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Product</td>
+              <td>What we sell</td>
+              <td>Handcrafted Ghanaian clothing and accessories from 50+ artisans — Kente, Fugu, Batik, Adinkra</td>
+            </tr>
+            <tr>
+              <td>Price</td>
+              <td>What we charge</td>
+              <td>Value-based pricing (GHS 89–1,300). Free shipping over GHS 500. GHANA50 welcome code</td>
+            </tr>
+            <tr>
+              <td>Place</td>
+              <td>Where we sell</td>
+              <td>Digital platform, same-day Accra delivery, nationwide 2–3 days, international shipping</td>
+            </tr>
+            <tr>
+              <td>Promotion</td>
+              <td>How we market</td>
+              <td>Social media, artisan storytelling, email newsletter, affiliate programme, Deal of the Day</td>
+            </tr>
+            <tr>
+              <td>People</td>
+              <td>Who delivers it</td>
+              <td>50+ certified artisans, dedicated curation team, customer support, 5% artisan development fund</td>
+            </tr>
+            <tr>
+              <td>Process</td>
+              <td>How it works</td>
+              <td>Secure login → browse → cart → MoMo/card checkout → real-time HX order tracking</td>
+            </tr>
+            <tr>
+              <td>Physical Evidence</td>
+              <td>Trust signals</td>
+              <td>Gold brand design, artisan photos, 4.7★ reviews, SSL security, artisan story card in packaging</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer style="background:var(--bg2);border-top:1px solid var(--border);padding:40px 0;text-align:center;color:var(--muted);font-size:13px">
+    <div class="container">
+      <div class="nav-logo" style="justify-content:center;display:flex;margin-bottom:16px">Hi<span style="color:var(--accent)">XeX</span></div>
+      <p>© 2025 HiXeX Ghana. E-Business II · B. Ghansah &nbsp;|&nbsp; 🇬🇭</p>
+    </div>
+  </footer>
+
+  <div id="toast-container"></div>
+  <script>
+    function showToast(type, message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.innerHTML = `<span class="toast-icon">${type === 'success' ? '✅' : '❌'}</span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => { toast.style.cssText = 'opacity:0;transform:translateX(20px);transition:.3s'; setTimeout(() => toast.remove(), 300); }, 3000);
+    }
+  </script>
+</body>
+</html>

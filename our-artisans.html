@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Artisans — HiXeX Ghana</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="auth.css" />
+  <style>
+    /* ── Page Hero ── */
+    .page-hero {
+      position: relative;
+      padding: 100px 0 80px;
+      overflow: hidden;
+      text-align: center;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,175,55,.12), transparent 70%);
+      pointer-events: none;
+    }
+    .page-hero h1 {
+      font-family: var(--font-d);
+      font-weight: 900;
+      font-size: clamp(48px, 8vw, 100px);
+      line-height: 1;
+      color: var(--white);
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .page-hero h1 span { color: var(--accent); }
+    .page-hero p {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 640px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+      position: relative;
+    }
+
+    /* ── Impact Strip ── */
+    .impact-strip {
+      background: linear-gradient(90deg, var(--gh-red), var(--gh-gold), var(--gh-green));
+      padding: 2px 0;
+    }
+    .impact-strip-inner {
+      background: var(--bg2);
+      margin: 2px;
+      padding: 28px 0;
+    }
+    .impact-row {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      text-align: center;
+    }
+    .impact-num {
+      font-family: var(--font-d);
+      font-weight: 900;
+      font-size: 40px;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .impact-lbl { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+    /* ── Craft Categories ── */
+    .craft-section { padding: 80px 0; border-top: 1px solid var(--border); }
+    .craft-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+    }
+    .craft-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: .3s;
+      cursor: pointer;
+    }
+    .craft-card:hover {
+      border-color: var(--accent);
+      background: rgba(212,175,55,.04);
+      transform: translateY(-4px);
+    }
+    .craft-icon { font-size: 40px; margin-bottom: 12px; }
+    .craft-name {
+      font-family: var(--font-d);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-bottom: 6px;
+    }
+    .craft-count { color: var(--accent); font-size: 13px; font-weight: 500; }
+
+    /* ── Artisan Cards ── */
+    .artisans-section { padding: 80px 0; border-top: 1px solid var(--border); }
+    .artisans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 48px;
+    }
+    .artisan-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: .3s;
+    }
+    .artisan-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(212,175,55,.1);
+    }
+    .artisan-img {
+      aspect-ratio: 4/3;
+      background: var(--bg3);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .artisan-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+    .artisan-card:hover .artisan-img img { transform: scale(1.05); }
+    .artisan-region {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--accent);
+      color: #000;
+      font-family: var(--font-d);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: .06em;
+    }
+    .artisan-years {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(0,0,0,.7);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .artisan-body { padding: 24px; }
+    .artisan-name {
+      font-family: var(--font-d);
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .artisan-craft { color: var(--accent); font-size: 13px; font-weight: 500; margin-bottom: 12px; }
+    .artisan-bio { color: var(--muted); font-size: 13px; line-height: 1.7; margin-bottom: 16px; }
+    .artisan-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .artisan-tag {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .artisan-emoji-fallback {
+      font-size: 64px;
+    }
+
+    /* ── Mission Statement ── */
+    .mission-block {
+      background: linear-gradient(135deg, rgba(212,175,55,.08), rgba(212,175,55,.02));
+      border: 1px solid rgba(212,175,55,.2);
+      border-radius: 24px;
+      padding: 64px 48px;
+      text-align: center;
+      margin: 80px 0;
+    }
+    .mission-block h2 {
+      font-family: var(--font-d);
+      font-weight: 900;
+      font-size: clamp(28px, 4vw, 48px);
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .mission-block h2 span { color: var(--accent); }
+    .mission-block p { color: var(--muted); font-size: 16px; line-height: 1.8; max-width: 680px; margin: 0 auto 28px; }
+
+    /* ── Process ── */
+    .process-section { padding: 0 0 80px; border-top: 1px solid var(--border); padding-top: 80px; }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .process-step {
+      text-align: center;
+      position: relative;
+    }
+    .process-step:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      right: -16px;
+      top: 28px;
+      color: var(--accent);
+      font-size: 20px;
+    }
+    .process-num {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--bg3);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-d);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--accent);
+      margin: 0 auto 16px;
+    }
+    .process-title {
+      font-family: var(--font-d);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--white);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .process-desc { color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+    @media (max-width: 1024px) {
+      .craft-grid { grid-template-columns: repeat(2, 1fr); }
+      .artisans-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-steps { grid-template-columns: repeat(2, 1fr); }
+      .process-step::after { display: none; }
+    }
+    @media (max-width: 600px) {
+      .artisans-grid { grid-template-columns: 1fr; }
+      .impact-row { flex-wrap: wrap; gap: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NOTIFICATION BAR ── -->
+  <div id="notif-bar">
+    🇬🇭 Free Shipping in Ghana on Orders Above GHS 500 &nbsp;|&nbsp; Use code <strong>GHANA50</strong> for GHS 50 off your first order
+    <button onclick="this.parentElement.style.display='none'">✕</button>
+  </div>
+
+  <!-- ── NAVBAR ── -->
+  <header>
+    <nav class="container">
+      <a class="nav-logo" href="index.html">Hi<span>XeX</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#products">Shop</a>
+        <a href="index.html#deal">Deals</a>
+        <a class="active" href="about-hixex.html">About</a>
+        <a href="index.html#security">Security</a>
+        <a href="index.html#newsletter">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline">← Back to Shop</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ── HERO ── -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-label">The Hands Behind HiXeX</div>
+        <h1>Our <span>Artisans</span></h1>
+        <p>Every thread woven, every pattern printed, every stitch placed — behind each HiXeX garment is a master craftsperson with a lifetime of skill and a story to tell.</p>
+        <a href="index.html#products" class="btn btn-primary">Shop Their Work →</a>
+      </div>
+    </section>
+
+    <!-- ── IMPACT STRIP ── -->
+    <div class="impact-strip">
+      <div class="impact-strip-inner">
+        <div class="container">
+          <div class="impact-row">
+            <div><div class="impact-num">50+</div><div class="impact-lbl">Master Artisans</div></div>
+            <div><div class="impact-num">6</div><div class="impact-lbl">Regions of Ghana</div></div>
+            <div><div class="impact-num">GHS 2M+</div><div class="impact-lbl">Paid to Artisans</div></div>
+            <div><div class="impact-num">120+</div><div class="impact-lbl">Families Supported</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CRAFT CATEGORIES ── -->
+    <section class="craft-section">
+      <div class="container">
+        <div class="section-label">Areas of Mastery</div>
+        <h2 class="section-title">Crafts We <span style="color:var(--accent)">Champion</span></h2>
+        <div class="craft-grid">
+          <div class="craft-card">
+            <div class="craft-icon">🧵</div>
+            <div class="craft-name">Kente Weaving</div>
+            <div class="craft-count">18 artisans</div>
+          </div>
+          <div class="craft-card">
+            <div class="craft-icon">🎨</div>
+            <div class="craft-name">Batik Printing</div>
+            <div class="craft-count">12 artisans</div>
+          </div>
+          <div class="craft-card">
+            <div class="craft-icon">👘</div>
+            <div class="craft-name">Fugu Smocking</div>
+            <div class="craft-count">9 artisans</div>
+          </div>
+          <div class="craft-card">
+            <div class="craft-icon">✂️</div>
+            <div class="craft-name">Tailoring & Embroidery</div>
+            <div class="craft-count">11 artisans</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ARTISAN PROFILES ── -->
+    <section class="artisans-section">
+      <div class="container">
+        <div class="section-label">Featured Artisans</div>
+        <h2 class="section-title">Meet the <span style="color:var(--accent)">Masters</span></h2>
+        <div class="artisans-grid">
+
+          <div class="artisan-card">
+            <div class="artisan-img">
+              <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80"
+                alt="Yaa Asantewaa weaving Kente"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+              />
+              <div class="artisan-emoji-fallback" style="display:none">👩🏽‍🎨</div>
+              <span class="artisan-region">Volta Region</span>
+              <span class="artisan-years">32 yrs experience</span>
+            </div>
+            <div class="artisan-body">
+              <div class="artisan-name">Yaa Asantewaa Kumi</div>
+              <div class="artisan-craft">Master Kente Weaver</div>
+              <div class="artisan-bio">Yaa learned to weave on her grandmother's loom in Agbozume at age 9. She now produces some of the most intricate Royal Kente patterns in our collection, each taking up to 3 weeks to complete.</div>
+              <div class="artisan-tags">
+                <span class="artisan-tag">Kente</span>
+                <span class="artisan-tag">Hand-loom</span>
+                <span class="artisan-tag">Royal Patterns</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="artisan-card">
+            <div class="artisan-img">
+              <img src="https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=600&q=80"
+                alt="Kofi weaving fabric"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+              />
+              <div class="artisan-emoji-fallback" style="display:none">👨🏾‍🎨</div>
+              <span class="artisan-region">Northern Region</span>
+              <span class="artisan-years">45 yrs experience</span>
+            </div>
+            <div class="artisan-body">
+              <div class="artisan-name">Alhaji Ibrahim Sule</div>
+              <div class="artisan-craft">Fugu (Smock) Master</div>
+              <div class="artisan-bio">Ibrahim is one of only 12 certified master smock weavers in Tamale. His distinctive indigo-and-gold patterns are instantly recognisable, and his Agbada sets have been worn by chiefs and dignitaries.</div>
+              <div class="artisan-tags">
+                <span class="artisan-tag">Fugu</span>
+                <span class="artisan-tag">Agbada</span>
+                <span class="artisan-tag">Embroidery</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="artisan-card">
+            <div class="artisan-img">
+              <img src="https://images.unsplash.com/photo-1590735213920-68192a487bc2?w=600&q=80"
+                alt="Efua batik printing"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+              />
+              <div class="artisan-emoji-fallback" style="display:none">👩🏾‍🎨</div>
+              <span class="artisan-region">Ashanti Region</span>
+              <span class="artisan-years">18 yrs experience</span>
+            </div>
+            <div class="artisan-body">
+              <div class="artisan-name">Efua Boateng-Acheampong</div>
+              <div class="artisan-craft">Batik Print Artist</div>
+              <div class="artisan-bio">Based in Kumasi, Efua's hand-drawn batik blouses are entirely unique — no two are ever identical. She developed her own natural dye formulas using local plants, producing colours that remain vibrant wash after wash.</div>
+              <div class="artisan-tags">
+                <span class="artisan-tag">Batik</span>
+                <span class="artisan-tag">Natural Dyes</span>
+                <span class="artisan-tag">One-of-a-Kind</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="artisan-card">
+            <div class="artisan-img">
+              <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80"
+                alt="Kweku tailoring"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+              />
+              <div class="artisan-emoji-fallback" style="display:none">👨🏽‍🔧</div>
+              <span class="artisan-region">Greater Accra</span>
+              <span class="artisan-years">22 yrs experience</span>
+            </div>
+            <div class="artisan-body">
+              <div class="artisan-name">Kweku Mensah-Bonsu</div>
+              <div class="artisan-craft">Master Tailor & Designer</div>
+              <div class="artisan-bio">Kweku runs a workshop in Makola Market, Accra, where he leads a team of 8 tailors. He specialises in merging traditional Ghanaian print fabrics with contemporary cuts for everyday wearability.</div>
+              <div class="artisan-tags">
+                <span class="artisan-tag">Tailoring</span>
+                <span class="artisan-tag">Wax Print</span>
+                <span class="artisan-tag">Contemporary</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="artisan-card">
+            <div class="artisan-img">
+              <img src="https://images.unsplash.com/photo-1508243529287-e21914733111?w=600&q=80"
+                alt="Akosua weaving accessories"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+              />
+              <div class="artisan-emoji-fallback" style="display:none">👩🏾‍🎨</div>
+              <span class="artisan-region">Volta Region</span>
+              <span class="artisan-years">27 yrs experience</span>
+            </div>
+            <div class="artisan-body">
+              <div class="artisan-name">Akosua Dede Fiagbedzi</div>
+              <div class="artisan-craft">Kente Accessories Specialist</div>
+              <div class="artisan-bio">Akosua transformed her late father's weaving stall into a thriving accessories studio. She creates our scarves, bow ties, and caps — each incorporating genuine hand-loomed Kente strips sourced from Agbozume.</div>
+              <div class="artisan-tags">
+                <span class="artisan-tag">Accessories</span>
+                <span class="artisan-tag">Scarves</span>
+                <span class="artisan-tag">Kente Strips</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="artisan-card">
+            <div class="artisan-img">
+              <img src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=600&q=80"
+                alt="Kofi printing adinkra"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+              />
+              <div class="artisan-emoji-fallback" style="display:none">👨🏾‍🎨</div>
+              <span class="artisan-region">Ashanti Region</span>
+              <span class="artisan-years">15 yrs experience</span>
+            </div>
+            <div class="artisan-body">
+              <div class="artisan-name">Kofi Agyemang Prempeh</div>
+              <div class="artisan-craft">Adinkra Symbol Printer</div>
+              <div class="artisan-bio">Kofi is one of the few artisans still practising traditional Adinkra block-printing in Ntonso. He carves each stamp from calabash gourds and uses dye made from the Badie tree — a tradition over 200 years old.</div>
+              <div class="artisan-tags">
+                <span class="artisan-tag">Adinkra</span>
+                <span class="artisan-tag">Block Printing</span>
+                <span class="artisan-tag">Heritage</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MISSION ── -->
+    <div class="container">
+      <div class="mission-block">
+        <div class="section-label">Our Commitment</div>
+        <h2>Artisans First, <span>Always</span></h2>
+        <p>HiXeX pays every artisan a minimum of 40% above the local market rate for their craft. We believe economic dignity fuels creative excellence. When artisans thrive, Ghanaian culture thrives.</p>
+        <a href="affiliate-program.html" class="btn btn-primary">Join Our Affiliate Program →</a>
+      </div>
+    </div>
+
+    <!-- ── PROCESS ── -->
+    <section class="process-section">
+      <div class="container">
+        <div class="section-label">How It Works</div>
+        <h2 class="section-title">From <span style="color:var(--accent)">Loom</span> to Your Door</h2>
+        <div class="process-steps">
+          <div class="process-step">
+            <div class="process-num">1</div>
+            <div class="process-title">Artisan Crafts</div>
+            <div class="process-desc">Your chosen piece is handmade by a certified HiXeX artisan using authentic Ghanaian materials and techniques.</div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">2</div>
+            <div class="process-title">Quality Check</div>
+            <div class="process-desc">Each item passes a 12-point quality inspection by our curation team before it's approved for dispatch.</div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">3</div>
+            <div class="process-title">Packaged Proudly</div>
+            <div class="process-desc">Orders are wrapped in biodegradable Ghana-made packaging — complete with a card telling the story of your artisan.</div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">4</div>
+            <div class="process-title">Delivered to You</div>
+            <div class="process-desc">Same-day delivery in Accra. Nationwide 2–3 days. Track your order in real-time with your HiXeX tracking code.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer style="background:var(--bg2);border-top:1px solid var(--border);padding:40px 0;text-align:center;color:var(--muted);font-size:13px">
+    <div class="container">
+      <div class="nav-logo" style="justify-content:center;display:flex;margin-bottom:16px">Hi<span style="color:var(--accent)">XeX</span></div>
+      <p>© 2025 HiXeX Ghana. All rights reserved. &nbsp;|&nbsp; Wear Your Heritage with Pride 🇬🇭</p>
+    </div>
+  </footer>
+
+  <div id="toast-container"></div>
+  <script>
+    function showToast(type, message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.innerHTML = `<span class="toast-icon">${type === 'success' ? '✅' : '❌'}</span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => { toast.style.cssText = 'opacity:0;transform:translateX(20px);transition:.3s'; setTimeout(() => toast.remove(), 300); }, 3000);
+    }
+  </script>
+</body>
+</html>

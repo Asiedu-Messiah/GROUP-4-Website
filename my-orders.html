@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders — HiXeX Ghana</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="auth.css" />
+  <style>
+    .page-hero { padding:80px 0 48px; text-align:center; position:relative; }
+    .page-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,175,55,.1), transparent 70%); }
+    .page-hero h1 { font-family:var(--font-d); font-weight:900; font-size:clamp(40px,7vw,80px); color:var(--white); position:relative; }
+    .page-hero h1 span { color:var(--accent); }
+    .orders-section { padding:0 0 100px; }
+    .empty-state { text-align:center; padding:80px 20px; color:var(--muted); }
+    .empty-icon { font-size:72px; margin-bottom:20px; }
+    .empty-title { font-family:var(--font-d); font-weight:700; font-size:28px; color:var(--white); margin-bottom:12px; }
+    .order-card { background:var(--card); border:1px solid var(--border); border-radius:16px; margin-bottom:20px; overflow:hidden; transition:.3s; }
+    .order-card:hover { border-color:rgba(212,175,55,.4); }
+    .order-header { display:flex; align-items:center; justify-content:space-between; padding:20px 24px; border-bottom:1px solid var(--border); flex-wrap:wrap; gap:12px; }
+    .order-ref { font-family:var(--font-d); font-weight:700; font-size:18px; color:var(--accent); }
+    .order-date { color:var(--muted); font-size:13px; }
+    .order-status { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:4px 12px; border-radius:20px; }
+    .status-processing { background:rgba(243,156,18,.12); color:var(--warning); border:1px solid rgba(243,156,18,.3); }
+    .status-shipped    { background:rgba(0,107,63,.12);   color:var(--gh-green); border:1px solid rgba(0,107,63,.3); }
+    .status-delivered  { background:rgba(46,125,50,.12);  color:var(--success); border:1px solid rgba(46,125,50,.3); }
+    .order-tracking { background:var(--bg3); padding:8px 24px; font-size:12px; color:var(--muted); display:flex; align-items:center; gap:8px; }
+    .order-items { padding:16px 24px; display:flex; flex-wrap:wrap; gap:12px; }
+    .order-item { display:flex; align-items:center; gap:12px; background:var(--bg3); border-radius:10px; padding:10px 14px; flex:1; min-width:240px; }
+    .order-item-img { width:48px; height:48px; background:var(--bg2); border-radius:8px; object-fit:contain; padding:4px; }
+    .order-item-name { font-size:13px; color:var(--text); flex:1; }
+    .order-item-price { font-size:13px; color:var(--accent); font-weight:600; white-space:nowrap; }
+    .order-footer { padding:14px 24px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    .order-total { font-family:var(--font-d); font-weight:700; font-size:20px; color:var(--white); }
+    .order-actions { display:flex; gap:10px; }
+    .track-progress { display:flex; align-items:center; gap:0; padding:16px 24px; border-top:1px solid var(--border); }
+    .progress-step { display:flex; flex-direction:column; align-items:center; flex:1; }
+    .progress-dot { width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex-shrink:0; }
+    .progress-dot.done { background:var(--accent); color:#000; }
+    .progress-dot.active { background:var(--warning); color:#000; }
+    .progress-dot.pending { background:var(--border); color:var(--muted); }
+    .progress-line { flex:1; height:2px; background:var(--border); }
+    .progress-line.done { background:var(--accent); }
+    .progress-label { font-size:10px; color:var(--muted); margin-top:6px; text-align:center; }
+    .progress-label.active { color:var(--warning); }
+    .progress-label.done { color:var(--accent); }
+    .stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:40px; }
+    .stat-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; text-align:center; }
+    .stat-card-num { font-family:var(--font-d); font-weight:900; font-size:36px; color:var(--accent); line-height:1; }
+    .stat-card-lbl { color:var(--muted); font-size:13px; margin-top:4px; }
+    @media(max-width:600px) { .stats-row{grid-template-columns:1fr 1fr;} .order-header{flex-direction:column;align-items:flex-start;} }
+  </style>
+</head>
+<body>
+  <div id="notif-bar">🇬🇭 Free Shipping on Orders Above GHS 500 &nbsp;|&nbsp; Code <strong>GHANA50</strong> for GHS 50 off<button onclick="this.parentElement.style.display='none'">✕</button></div>
+  <header>
+    <nav class="container">
+      <a class="nav-logo" href="index.html">Hi<span>XeX</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a><a href="index.html#products">Shop</a><a href="index.html#deal">Deals</a>
+      </div>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline" style="font-size:13px;padding:8px 16px">← Back to Shop</a>
+        <button class="btn btn-primary btn-auth-out" id="auth-nav-btn" onclick="openAuth('login')">Sign In</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-label">Your Purchase History</div>
+        <h1>My <span>Orders</span></h1>
+      </div>
+    </section>
+
+    <section class="orders-section">
+      <div class="container">
+        <div id="dataMigrationNotice" style="display:none;background:rgba(243,156,18,.08);border:1px solid rgba(243,156,18,.3);border-radius:12px;padding:14px 20px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div style="font-size:13px;color:var(--warning)">⚠️ Some older orders may have incomplete item data. Your order totals and tracking are intact.</div>
+          <button onclick="clearOldOrders()" style="background:var(--bg3);color:var(--accent2);border:1px solid var(--accent2);border-radius:8px;padding:6px 14px;font-size:12px;cursor:pointer;font-family:var(--font-d);font-weight:700">Clear Old Orders</button>
+        </div>
+        <div class="stats-row" id="ordersStats" style="display:none"></div>
+        <div id="ordersContainer">
+          <div class="empty-state">
+            <div class="empty-icon">📦</div>
+            <div class="empty-title">No orders yet</div>
+            <p style="margin-bottom:28px">When you place orders, they'll appear here.</p>
+            <a href="index.html#products" class="btn btn-primary">Shop Now →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background:var(--bg2);border-top:1px solid var(--border);padding:32px 0;text-align:center;color:var(--muted);font-size:13px">
+    <div class="container">Hi<span style="color:var(--accent)">XeX</span> &nbsp;·&nbsp; © 2026 HiXeX Ghana 🇬🇭</div>
+  </footer>
+
+  <div id="toast-container"></div>
+  <div id="auth-overlay" onclick="if(event.target===this)closeAuth()">
+    <div class="auth-modal">
+      <button class="auth-close" onclick="closeAuth()">✕</button>
+      <div class="auth-tabs">
+        <div class="auth-tab active" data-tab="login" onclick="switchAuthTab('login')">Sign In</div>
+        <div class="auth-tab" data-tab="register" onclick="switchAuthTab('register')">Create Account</div>
+      </div>
+      <div class="auth-panel active" id="panel-login">
+        <div class="auth-header"><div class="auth-logo">Hi<span>XeX</span></div><div class="auth-subtitle">Sign in to view your orders.</div></div>
+        <div class="auth-alert" id="login-alert"><span>ℹ️</span><span class="alert-msg"></span></div>
+        <div class="auth-form-group"><label>Email Address</label><div class="auth-input-wrap"><span class="auth-input-icon">📧</span><input class="auth-input" type="email" id="login-email" placeholder="you@email.com" /></div><div class="auth-error-msg" id="login-em-err"></div></div>
+        <div class="auth-form-group"><label>Password</label><div class="auth-input-wrap"><span class="auth-input-icon">🔒</span><input class="auth-input" type="password" id="login-password" placeholder="Enter your password" /><span class="auth-eye" id="login-eye" onclick="togglePw('login-eye','login-password')">👁️</span></div><div class="auth-error-msg" id="login-pw-err"></div></div>
+        <button class="auth-submit" id="login-btn" onclick="handleLogin()"><span class="btn-text">Sign In →</span><div class="btn-spinner"></div></button>
+      </div>
+      <div class="auth-panel" id="panel-register"><div class="auth-header"><div class="auth-logo">Hi<span>XeX</span></div><div class="auth-subtitle">Create your account.</div></div><div class="auth-switch">Already have one? <span onclick="switchAuthTab('login')">Sign in</span></div></div>
+    </div>
+  </div>
+
+  <script src="products.js"></script>
+  <script src="cart.js"></script>
+  <script src="ui.js"></script>
+  <script src="auth.js"></script>
+  <script src="session.js"></script>
+  <script>
+
+    var STATUSES = {
+      'processing': { label:'Processing',  cls:'status-processing', steps:1 },
+      'shipped':    { label:'Shipped',      cls:'status-shipped',    steps:2 },
+      'delivered':  { label:'Delivered',    cls:'status-delivered',  steps:3 },
+    };
+
+    function getStepClass(stepIdx, currentStep) {
+      if (stepIdx < currentStep)  return 'done';
+      if (stepIdx === currentStep) return 'active';
+      return 'pending';
+    }
+
+    function renderOrders() {
+      var allOrders = JSON.parse(localStorage.getItem('hixex_orders') || '[]');
+
+      /* Match orders by email OR show all if no user (shouldn't happen but safe) */
+      var userOrders = [];
+      for (var x = 0; x < allOrders.length; x++) {
+        var o = allOrders[x];
+        /* Show order if: email matches, OR order has no email (old data), as long as user is logged in */
+        if (window.currentUser) {
+          if (!o.userEmail || o.userEmail === window.currentUser.email) {
+            userOrders.push(o);
+          }
+        }
+      }
+
+      var container = document.getElementById('ordersContainer');
+      var statsRow  = document.getElementById('ordersStats');
+
+      if (!userOrders.length) {
+        container.innerHTML = '<div class="empty-state"><div class="empty-icon">📦</div><div class="empty-title">No orders yet</div><p style="margin-bottom:28px">When you place orders, they\'ll appear here.</p><a href="index.html#products" class="btn btn-primary">Shop Now →</a></div>';
+        statsRow.style.display = 'none';
+        return;
+      }
+
+      /* Stats — safe even if items is empty */
+      var totalSpent = 0;
+      var itemCount  = 0;
+      for (var s = 0; s < userOrders.length; s++) {
+        totalSpent += (userOrders[s].total || 0);
+        var orderItems = userOrders[s].items || [];
+        for (var ii = 0; ii < orderItems.length; ii++) itemCount += (orderItems[ii].qty || 1);
+      }
+      statsRow.style.display = 'grid';
+      statsRow.innerHTML =
+        '<div class="stat-card"><div class="stat-card-num">' + userOrders.length + '</div><div class="stat-card-lbl">Total Orders</div></div>' +
+        '<div class="stat-card"><div class="stat-card-num">' + (itemCount || userOrders.length) + '</div><div class="stat-card-lbl">Items Purchased</div></div>' +
+        '<div class="stat-card"><div class="stat-card-num">GHS ' + totalSpent.toFixed(0) + '</div><div class="stat-card-lbl">Total Spent</div></div>';
+
+      /* Order cards */
+      var html = '';
+      for (var idx = 0; idx < userOrders.length; idx++) {
+        var order   = userOrders[idx];
+        var st      = STATUSES[order.status] || STATUSES['processing'];
+        var date    = new Date(order.date).toLocaleDateString('en-GH', { year:'numeric', month:'long', day:'numeric' });
+        var steps   = ['Confirmed','Processing','Shipped','Delivered'];
+        var stepIdx = st.steps;
+        var items   = order.items || [];
+        var waMsg   = encodeURIComponent('🇬🇭 My HiXeX order\nRef: ' + order.ref + '\nTracking: ' + order.tracking);
+
+        /* Build items HTML */
+        var itemsHtml = '';
+        if (items.length > 0) {
+          for (var j = 0; j < items.length; j++) {
+            var item = items[j];
+            itemsHtml +=
+              '<div class="order-item">' +
+                '<img src="' + (item.image||'') + '" alt="' + (item.name||'') + '" class="order-item-img" onerror="this.style.display=\'none\'" />' +
+                '<div class="order-item-name">' + (item.brand||'') + ' ' + (item.name||'Item') + '<br><span style="color:var(--muted);font-size:11px">Qty: ' + (item.qty||1) + '</span></div>' +
+                '<div class="order-item-price">GHS ' + ((item.price||0) * (item.qty||1)).toFixed(2) + '</div>' +
+              '</div>';
+          }
+        } else {
+          itemsHtml = '<div style="color:var(--muted);font-size:13px;padding:8px 0">Order confirmed — item details will appear on next order.</div>';
+        }
+
+        /* Build progress steps */
+        var progressHtml = '';
+        for (var p = 0; p < steps.length; p++) {
+          var cls = (p < stepIdx) ? 'done' : (p === stepIdx ? 'active' : 'pending');
+          if (p > 0) progressHtml += '<div class="progress-line ' + (p <= stepIdx ? 'done' : '') + '"></div>';
+          progressHtml +=
+            '<div class="progress-step">' +
+              '<div class="progress-dot ' + cls + '">' + (cls === 'done' ? '✓' : (p+1)) + '</div>' +
+              '<div class="progress-label ' + cls + '">' + steps[p] + '</div>' +
+            '</div>';
+        }
+
+        html +=
+          '<div class="order-card">' +
+            '<div class="order-header">' +
+              '<div>' +
+                '<div class="order-ref">' + order.ref + '</div>' +
+                '<div class="order-date">' + date + '</div>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:10px">' +
+                '<span class="order-status ' + st.cls + '">● ' + st.label + '</span>' +
+                (order.promoCode ? '<span style="background:rgba(46,125,50,.1);border:1px solid rgba(46,125,50,.3);color:var(--success);font-size:11px;padding:3px 8px;border-radius:8px">🎟 ' + order.promoCode + '</span>' : '') +
+                (order.payMethod ? '<span style="background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:11px;padding:3px 8px;border-radius:8px">' + order.payMethod + '</span>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="order-tracking">📍 Tracking: <strong style="color:var(--accent)">' + order.tracking + '</strong></div>' +
+            '<div class="track-progress">' + progressHtml + '</div>' +
+            '<div class="order-items">' + itemsHtml + '</div>' +
+            '<div class="order-footer">' +
+              '<div class="order-total">Total: GHS ' + (order.total||0).toFixed(2) + '</div>' +
+              '<div class="order-actions">' +
+                '<a href="https://wa.me/233544635571?text=' + waMsg + '" target="_blank" class="btn btn-outline" style="font-size:13px;padding:8px 14px">📱 WhatsApp</a>' +
+                '<a href="track-my-order.html?tracking=' + order.tracking + '" class="btn btn-primary" style="font-size:13px;padding:8px 14px">📍 Track</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
+      container.innerHTML = html;
+    }
+
+    function clearOldOrders() {
+      if (!confirm('Remove orders with missing item details? Your real order records are kept.')) return;
+      var orders = JSON.parse(localStorage.getItem('hixex_orders') || '[]');
+      var cleaned = orders.filter(function(o) { return o.items && o.items.length > 0; });
+      localStorage.setItem('hixex_orders', JSON.stringify(cleaned));
+      renderOrders();
+      showToast('success', 'Old order data cleared.');
+    }
+
+    // session.js handles session restore and calls renderOrders() automatically.
+    // handleLogin in auth.js also calls renderOrders() after successful login on this page.
+  </script>
+</body>
+</html>

@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Affiliate Program — HiXeX Ghana</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="auth.css" />
+  <style>
+    /* ── Hero ── */
+    .page-hero {
+      position: relative;
+      padding: 100px 0 60px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,175,55,.15), transparent 70%);
+    }
+    .page-hero h1 {
+      font-family: var(--font-d);
+      font-weight: 900;
+      font-size: clamp(48px, 8vw, 96px);
+      line-height: 1;
+      color: var(--white);
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .page-hero h1 span { color: var(--accent); }
+    .page-hero p {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 600px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+      position: relative;
+    }
+    .hero-earn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(212,175,55,.1);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 16px 32px;
+      position: relative;
+    }
+    .hero-earn-num {
+      font-family: var(--font-d);
+      font-weight: 900;
+      font-size: 52px;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .hero-earn-text {
+      text-align: left;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .hero-earn-text strong { color: var(--white); font-size: 16px; display: block; }
+
+    /* ── Tier Cards ── */
+    .tiers-section { padding: 80px 0; border-top: 1px solid var(--border); }
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .tier-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      position: relative;
+      transition: .3s;
+    }
+    .tier-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(212,175,55,.06), var(--card));
+    }
+    .tier-card.featured::before {
+      content: '⭐ MOST POPULAR';
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #000;
+      font-family: var(--font-d);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: .08em;
+      padding: 4px 16px;
+      border-radius: 0 0 10px 10px;
+    }
+    .tier-card:not(.featured):hover {
+      border-color: rgba(212,175,55,.4);
+      transform: translateY(-4px);
+    }
+    .tier-icon { font-size: 40px; margin-bottom: 16px; }
+    .tier-name {
+      font-family: var(--font-d);
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 4px;
+    }
+    .tier-threshold { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+    .tier-commission {
+      font-family: var(--font-d);
+      font-weight: 900;
+      font-size: 56px;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .tier-commission-label { color: var(--muted); font-size: 13px; margin-bottom: 28px; }
+    .tier-perks {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .tier-perk {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .tier-perk::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+
+    /* ── How It Works ── */
+    .how-section { padding: 80px 0; border-top: 1px solid var(--border); }
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .how-step {
+      text-align: center;
+      position: relative;
+    }
+    .how-step:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      right: -14px;
+      top: 28px;
+      color: var(--accent);
+      font-size: 22px;
+    }
+    .how-num {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(212,175,55,.1);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-d);
+      font-weight: 900;
+      font-size: 22px;
+      color: var(--accent);
+      margin: 0 auto 16px;
+    }
+    .how-icon { font-size: 28px; margin-bottom: 12px; }
+    .how-title {
+      font-family: var(--font-d);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--white);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .how-desc { color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+    /* ── Earnings Calculator ── */
+    .calc-section { padding: 80px 0; border-top: 1px solid var(--border); }
+    .calc-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px;
+      max-width: 700px;
+      margin: 48px auto 0;
+    }
+    .calc-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .calc-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .calc-field input,
+    .calc-field select {
+      width: 100%;
+      background: var(--bg3);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: var(--font-b);
+      font-size: 16px;
+      padding: 13px 16px;
+      outline: none;
+      transition: .2s;
+    }
+    .calc-field input:focus, .calc-field select:focus { border-color: var(--accent); }
+    .calc-field select option { background: var(--bg2); }
+    .calc-result {
+      background: rgba(212,175,55,.08);
+      border: 1px solid rgba(212,175,55,.3);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      margin-top: 8px;
+    }
+    .calc-result-label { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+    .calc-result-num {
+      font-family: var(--font-d);
+      font-weight: 900;
+      font-size: 52px;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .calc-result-sub { color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+    /* ── Application Form ── */
+    .apply-section { padding: 80px 0; border-top: 1px solid var(--border); }
+    .apply-form {
+      max-width: 640px;
+      margin: 48px auto 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px;
+    }
+    .apply-form .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .apply-form .form-group label { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+    .apply-form .form-group input,
+    .apply-form .form-group select,
+    .apply-form .form-group textarea {
+      background: var(--bg3);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: var(--font-b);
+      font-size: 14px;
+      padding: 13px 16px;
+      outline: none;
+      transition: .2s;
+      resize: vertical;
+    }
+    .apply-form .form-group input:focus,
+    .apply-form .form-group select:focus,
+    .apply-form .form-group textarea:focus { border-color: var(--accent); }
+    .apply-form .form-group select option { background: var(--bg2); }
+    .apply-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #000;
+      font-family: var(--font-d);
+      font-weight: 700;
+      font-size: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: .2s;
+      margin-top: 8px;
+    }
+    .apply-btn:hover { background: #e6c200; transform: translateY(-2px); }
+
+    /* ── Testimonials ── */
+    .testimonials { padding: 80px 0; border-top: 1px solid var(--border); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .testi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .testi-text { color: var(--muted); font-size: 14px; line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 16px; color: #000;
+    }
+    .testi-name { font-weight: 600; color: var(--white); font-size: 14px; }
+    .testi-info { color: var(--muted); font-size: 12px; }
+    .testi-earn { color: var(--accent); font-weight: 600; font-size: 13px; margin-top: 2px; }
+
+    @media (max-width: 768px) {
+      .tiers-grid, .how-grid, .testi-grid { grid-template-columns: 1fr; }
+      .how-step::after { display: none; }
+      .calc-row { grid-template-columns: 1fr; }
+      .calc-box, .apply-form { padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NOTIFICATION BAR ── -->
+  <div id="notif-bar">
+    🇬🇭 Free Shipping in Ghana on Orders Above GHS 500 &nbsp;|&nbsp; Use code <strong>GHANA50</strong> for GHS 50 off your first order
+    <button onclick="this.parentElement.style.display='none'">✕</button>
+  </div>
+
+  <!-- ── NAVBAR ── -->
+  <header>
+    <nav class="container">
+      <a class="nav-logo" href="index.html">Hi<span>XeX</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#products">Shop</a>
+        <a href="index.html#deal">Deals</a>
+        <a class="active" href="about-hixex.html">About</a>
+        <a href="index.html#security">Security</a>
+        <a href="index.html#newsletter">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline">← Back to Shop</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ── HERO ── -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-label">Earn with HiXeX Ghana</div>
+        <h1>Affiliate <span>Program</span></h1>
+        <p>Share authentic Ghanaian fashion. Earn generous commissions. Join 200+ affiliates already making money with HiXeX.</p>
+        <div class="hero-earn">
+          <div class="hero-earn-num">15%</div>
+          <div class="hero-earn-text">
+            <strong>Commission Per Sale</strong>
+            Top affiliate tier — up to GHS 500 per order
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TIERS ── -->
+    <section class="tiers-section">
+      <div class="container">
+        <div class="section-label">Commission Structure</div>
+        <h2 class="section-title">Affiliate <span style="color:var(--accent)">Tiers</span></h2>
+        <div class="tiers-grid">
+
+          <div class="tier-card">
+            <div class="tier-icon">🌱</div>
+            <div class="tier-name">Starter</div>
+            <div class="tier-threshold">0 – 10 sales/month</div>
+            <div class="tier-commission">8%</div>
+            <div class="tier-commission-label">commission per sale</div>
+            <div class="tier-perks">
+              <div class="tier-perk">Unique referral link</div>
+              <div class="tier-perk">Real-time dashboard</div>
+              <div class="tier-perk">Monthly MoMo payouts</div>
+              <div class="tier-perk">Marketing kit access</div>
+            </div>
+            <button class="btn btn-outline btn-full" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'})">Apply Free →</button>
+          </div>
+
+          <div class="tier-card featured">
+            <div class="tier-icon">⚡</div>
+            <div class="tier-name">Creator</div>
+            <div class="tier-threshold">11 – 50 sales/month</div>
+            <div class="tier-commission">12%</div>
+            <div class="tier-commission-label">commission per sale</div>
+            <div class="tier-perks">
+              <div class="tier-perk">Everything in Starter</div>
+              <div class="tier-perk">Priority support</div>
+              <div class="tier-perk">Bi-weekly payouts</div>
+              <div class="tier-perk">Exclusive coupon codes</div>
+              <div class="tier-perk">Co-branded content</div>
+              <div class="tier-perk">Early sale access</div>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'})">Apply Free →</button>
+          </div>
+
+          <div class="tier-card">
+            <div class="tier-icon">👑</div>
+            <div class="tier-name">Ambassador</div>
+            <div class="tier-threshold">51+ sales/month</div>
+            <div class="tier-commission">15%</div>
+            <div class="tier-commission-label">commission per sale</div>
+            <div class="tier-perks">
+              <div class="tier-perk">Everything in Creator</div>
+              <div class="tier-perk">Weekly payouts</div>
+              <div class="tier-perk">Dedicated account manager</div>
+              <div class="tier-perk">Free products for review</div>
+              <div class="tier-perk">Campaign co-creation</div>
+              <div class="tier-perk">VIP artisan studio visits</div>
+            </div>
+            <button class="btn btn-outline btn-full" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'})">Apply Free →</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── HOW IT WORKS ── -->
+    <section class="how-section">
+      <div class="container">
+        <div class="section-label">Simple Process</div>
+        <h2 class="section-title">How It <span style="color:var(--accent)">Works</span></h2>
+        <div class="how-grid">
+          <div class="how-step">
+            <div class="how-num">1</div>
+            <div class="how-icon">📝</div>
+            <div class="how-title">Apply Free</div>
+            <div class="how-desc">Submit the simple application form below. Approval takes 24–48 hours. No cost, no commitment required.</div>
+          </div>
+          <div class="how-step">
+            <div class="how-num">2</div>
+            <div class="how-icon">🔗</div>
+            <div class="how-title">Get Your Link</div>
+            <div class="how-desc">Receive a unique HiXeX referral link and promo code. Share on Instagram, TikTok, YouTube, WhatsApp, or your website.</div>
+          </div>
+          <div class="how-step">
+            <div class="how-num">3</div>
+            <div class="how-icon">🛍️</div>
+            <div class="how-title">Customers Buy</div>
+            <div class="how-desc">When someone clicks your link and makes a purchase, the sale is tracked to your account automatically for 30 days.</div>
+          </div>
+          <div class="how-step">
+            <div class="how-num">4</div>
+            <div class="how-icon">💸</div>
+            <div class="how-title">You Get Paid</div>
+            <div class="how-desc">Commissions are paid directly to your MTN MoMo, Vodafone Cash, or AirtelTigo number on schedule. No bank needed.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── EARNINGS CALCULATOR ── -->
+    <section class="calc-section">
+      <div class="container">
+        <div style="text-align:center">
+          <div class="section-label">Estimate Your Income</div>
+          <h2 class="section-title">Earnings <span style="color:var(--accent)">Calculator</span></h2>
+        </div>
+        <div class="calc-box">
+          <div class="calc-row">
+            <div class="calc-field">
+              <label>Monthly Sales Referred</label>
+              <input type="number" id="salesQty" value="20" min="1" max="500" oninput="calcEarnings()" />
+            </div>
+            <div class="calc-field">
+              <label>Avg. Order Value (GHS)</label>
+              <input type="number" id="avgOrder" value="450" min="1" oninput="calcEarnings()" />
+            </div>
+          </div>
+          <div class="calc-field" style="margin-bottom:24px">
+            <label>Your Tier</label>
+            <select id="tierSelect" onchange="calcEarnings()">
+              <option value="0.08">Starter (8%) — 0–10 sales</option>
+              <option value="0.12" selected>Creator (12%) — 11–50 sales</option>
+              <option value="0.15">Ambassador (15%) — 51+ sales</option>
+            </select>
+          </div>
+          <div class="calc-result">
+            <div class="calc-result-label">Estimated Monthly Earnings</div>
+            <div class="calc-result-num" id="calcOutput">GHS 1,080</div>
+            <div class="calc-result-sub">Based on 20 sales × GHS 450 × 12% commission</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TESTIMONIALS ── -->
+    <section class="testimonials">
+      <div class="container">
+        <div class="section-label">What Our Affiliates Say</div>
+        <h2 class="section-title">Real <span style="color:var(--accent)">Results</span></h2>
+        <div class="testi-grid">
+          <div class="testi-card">
+            <div class="testi-text">"I posted three Instagram Reels wearing HiXeX products and made GHS 2,400 in commissions that month alone. The products sell themselves — they're stunning quality."</div>
+            <div class="testi-author">
+              <div class="testi-avatar">A</div>
+              <div>
+                <div class="testi-name">Ama Serwaa</div>
+                <div class="testi-info">Fashion blogger, Accra</div>
+                <div class="testi-earn">Earned GHS 2,400 in Month 1</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-text">"The MoMo payouts are instant and reliable. I've been an Ambassador for 8 months — it's now my main income source alongside my tailoring business."</div>
+            <div class="testi-author">
+              <div class="testi-avatar">K</div>
+              <div>
+                <div class="testi-name">Kweku Darko</div>
+                <div class="testi-info">YouTuber & tailor, Kumasi</div>
+                <div class="testi-earn">Avg. GHS 5,800/month</div>
+              </div>
+            </div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-text">"As a Ghanaian living in London, I promote HiXeX to the diaspora community. The international commission structure is fair and payments come on time every time."</div>
+            <div class="testi-author">
+              <div class="testi-avatar">E</div>
+              <div>
+                <div class="testi-name">Efua Mensah</div>
+                <div class="testi-info">Diaspora influencer, London</div>
+                <div class="testi-earn">Avg. GHS 3,200/month</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── APPLICATION FORM ── -->
+    <section class="apply-section" id="apply">
+      <div class="container">
+        <div style="text-align:center">
+          <div class="section-label">Join for Free</div>
+          <h2 class="section-title">Apply <span style="color:var(--accent)">Now</span></h2>
+          <p class="section-sub" style="margin:10px auto 0">Takes 2 minutes. Approval within 48 hours.</p>
+        </div>
+        <div class="apply-form">
+          <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="Kwame" />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Asante" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="kwame@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label>MoMo / Phone Number</label>
+            <input type="tel" placeholder="024 000 0000" />
+          </div>
+          <div class="form-group">
+            <label>Platform(s) You'll Promote On</label>
+            <select>
+              <option>Instagram</option>
+              <option>TikTok</option>
+              <option>YouTube</option>
+              <option>Facebook</option>
+              <option>WhatsApp / Groups</option>
+              <option>Personal Website / Blog</option>
+              <option>Multiple Platforms</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Monthly Audience Size (approx.)</label>
+            <select>
+              <option>Under 1,000 followers</option>
+              <option>1,000 – 5,000</option>
+              <option>5,000 – 20,000</option>
+              <option>20,000 – 100,000</option>
+              <option>100,000+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tell Us About Yourself (optional)</label>
+            <textarea rows="3" placeholder="Share your niche, audience, and why you love HiXeX..."></textarea>
+          </div>
+          <button class="apply-btn" onclick="submitApplication()">🚀 Submit Application — It's Free</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer style="background:var(--bg2);border-top:1px solid var(--border);padding:40px 0;text-align:center;color:var(--muted);font-size:13px">
+    <div class="container">
+      <div class="nav-logo" style="justify-content:center;display:flex;margin-bottom:16px">Hi<span style="color:var(--accent)">XeX</span></div>
+      <p>© 2025 HiXeX Ghana. All rights reserved. &nbsp;|&nbsp; Wear Your Heritage with Pride 🇬🇭</p>
+    </div>
+  </footer>
+
+  <div id="toast-container"></div>
+  <script>
+    function showToast(type, message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.innerHTML = `<span class="toast-icon">${type === 'success' ? '✅' : '❌'}</span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => { toast.style.cssText = 'opacity:0;transform:translateX(20px);transition:.3s'; setTimeout(() => toast.remove(), 300); }, 3000);
+    }
+
+    function calcEarnings() {
+      const sales = parseFloat(document.getElementById('salesQty').value) || 0;
+      const avg = parseFloat(document.getElementById('avgOrder').value) || 0;
+      const rate = parseFloat(document.getElementById('tierSelect').value);
+      const total = sales * avg * rate;
+      document.getElementById('calcOutput').textContent = 'GHS ' + total.toLocaleString('en-GH', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    }
+
+    function submitApplication() {
+      showToast('success', '🎉 Application submitted! We\'ll be in touch within 48 hours via WhatsApp. 🇬🇭');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HiXeX — Ghana's Premium Fashion & Lifestyle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+
+  <!-- ── NOTIFICATION BAR ── -->
+  <div id="notif-bar">
+    🇬🇭 Free Shipping in Ghana on Orders Above GHS 500 &nbsp;|&nbsp; Use code <strong>GHANA50</strong> for GHS 50 off your first order
+    <button onclick="this.parentElement.style.display='none'">✕</button>
+  </div>
+
+  <!-- ── NAVBAR ── -->
+  <header>
+    <nav class="container">
+      <a class="nav-logo" href="index.html" style="text-decoration:none;cursor:pointer">Hi<span>XeX</span></a>
+      <div class="nav-links">
+        <a class="active" href="#hero"       onclick="smoothGo('#hero',this);return false;">Home</a>
+        <a              href="#products"    onclick="smoothGo('#products',this);return false;">Shop</a>
+        <a              href="#deal"        onclick="smoothGo('#deal',this);return false;">Deals</a>
+        <a              href="#marketing"   onclick="smoothGo('#marketing',this);return false;">About</a>
+        <a              href="#security"    onclick="smoothGo('#security',this);return false;">Security</a>
+        <a              href="#newsletter"  onclick="smoothGo('#newsletter',this);return false;">Contact</a>
+      </div>
+      <div class="nav-search">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Search fashion..." oninput="filterProducts()" />
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" onclick="navigateToWishlist()" title="Wishlist">
+          🤍<span class="cart-count" id="wishlistCount" style="display:none;background:var(--accent2)">0</span>
+        </button>
+        <button class="icon-btn" onclick="openCart()" title="Cart">
+          🛒<span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="btn btn-primary btn-auth-out" id="auth-nav-btn" onclick="openAuth('login')">Sign In</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ── HERO ── -->
+    <section id="hero">
+      <div class="hero-bg"></div>
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow">
+              <div class="hero-eyebrow-line"></div>
+              <span class="section-label">Made in Ghana • Global Style</span>
+            </div>
+            <h1 class="hero-title">Wear Your<br>Heritage with<br><span>Pride</span></h1>
+            <p class="hero-desc">Discover authentic Ghanaian fashion with modern e-commerce convenience. Secure mobile money payments, real-time order tracking, and delivery nationwide.</p>
+            <div class="hero-cta">
+              <button class="btn btn-primary" onclick="smoothGo('#products')">Shop Collection →</button>
+              <button class="btn btn-outline" onclick="smoothGo('#deal')">Today's Deal 🇬🇭</button>
+            </div>
+            <div class="hero-stats">
+              <div><div class="hero-stat-val">5K+</div><div class="hero-stat-lbl">Happy Customers</div></div>
+              <div><div class="hero-stat-val">99%</div><div class="hero-stat-lbl">Satisfaction</div></div>
+              <div><div class="hero-stat-val">50+</div><div class="hero-stat-lbl">Artisans</div></div>
+              <div><div class="hero-stat-val">MoMo</div><div class="hero-stat-lbl">Payments</div></div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-card">
+              <div class="floating-badge fb-top">🔥 Best Seller</div>
+              <div class="product-img-hero">👕</div>
+              <div class="hero-card-name">Premium African Print Shirt</div>
+              <div class="hero-card-sub">Handcrafted in Accra</div>
+              <div class="hero-card-meta">
+                <div class="hero-card-price">GHS 450</div>
+                <button class="btn btn-primary" onclick="addToCart(0)">Add to Cart</button>
+              </div>
+              <div class="floating-badge fb-bot">⭐ 4.9 · 1,248 Reviews</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TRUST BAR ── -->
+    <div id="trust">
+      <div class="container">
+        <div class="trust-inner">
+          <div class="trust-item"><span>🔒</span><span>SSL Secured (CIA Compliant)</span></div>
+          <div class="trust-item"><span>📱</span><span>Mobile Money Accepted</span></div>
+          <div class="trust-item"><span>🚚</span><span>Free Shipping over GHS 500</span></div>
+          <div class="trust-item"><span>📍</span><span>Real-Time Tracking</span></div>
+          <div class="trust-item"><span>↩️</span><span>7-Day Returns</span></div>
+          <div class="trust-item"><span>🏆</span><span>100% Authentic</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CATEGORIES ── -->
+    <section id="categories">
+      <div class="container">
+        <div class="section-label">Browse by Category</div>
+        <h2 class="section-title">Shop Our Collections</h2>
+        <div class="cat-grid">
+          <div class="cat-card active" onclick="filterCat('all',this)"><div class="cat-icon">🛒</div><div class="cat-name">All Items</div><div class="cat-count">12 items</div></div>
+          <div class="cat-card" onclick="filterCat('men',this)"><div class="cat-icon">👔</div><div class="cat-name">Men</div><div class="cat-count">4 items</div></div>
+          <div class="cat-card" onclick="filterCat('women',this)"><div class="cat-icon">👗</div><div class="cat-name">Women</div><div class="cat-count">4 items</div></div>
+          <div class="cat-card" onclick="filterCat('kids',this)"><div class="cat-icon">🧒</div><div class="cat-name">Kids</div><div class="cat-count">1 item</div></div>
+          <div class="cat-card" onclick="filterCat('accessories',this)"><div class="cat-icon">🧣</div><div class="cat-name">Accessories</div><div class="cat-count">3 items</div></div>
+          <div class="cat-card" onclick="filterCat('unisex',this)"><div class="cat-icon">👕</div><div class="cat-name">Unisex</div><div class="cat-count">1 item</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PRODUCTS ── -->
+    <section id="products">
+      <div class="container">
+        <div class="products-header">
+          <div>
+            <div class="section-label">Our Collection</div>
+            <h2 class="section-title">Featured Fashion</h2>
+          </div>
+          <div class="products-controls">
+            <div class="products-filters">
+              <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+              <button class="filter-btn" onclick="setFilter('sale',this)">On Sale</button>
+              <button class="filter-btn" onclick="setFilter('new',this)">New Arrivals</button>
+              <button class="filter-btn" onclick="setFilter('top',this)">Top Rated</button>
+            </div>
+            <select class="sort-select" onchange="sortProducts(this.value)">
+              <option value="default">Sort: Featured</option>
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+              <option value="rating">Best Rated</option>
+            </select>
+          </div>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ── DEAL OF THE DAY ── -->
+    <section id="deal">
+      <div class="container">
+        <div class="section-label">Limited Time Offer</div>
+        <h2 class="section-title deal-heading">Deal of the Day 🇬🇭</h2>
+        <div class="deal-card">
+          <div class="deal-left">
+            <span class="badge badge-red">🔥 HOT DEAL — Save GHS 200</span>
+            <h3 class="deal-title">Modern Fugu (Agbada)<br>Complete Set</h3>
+            <p class="deal-desc">Premium three-piece set with hand embroidery. Made in Tamale.</p>
+            <div class="deal-pricing">
+              <span class="deal-price">GHS 1,299</span>
+              <span class="deal-was">GHS 1,599</span>
+              <span class="badge badge-red">Save GHS 300</span>
+            </div>
+            <div class="deal-timer">
+              <div class="time-block"><div class="time-val" id="dh">08</div><div class="time-lbl">HRS</div></div>
+              <div class="time-block"><div class="time-val" id="dm">34</div><div class="time-lbl">MIN</div></div>
+              <div class="time-block"><div class="time-val" id="ds">59</div><div class="time-lbl">SEC</div></div>
+            </div>
+            <div class="deal-progress"><div class="deal-progress-bar" style="width: 68%"></div></div>
+            <div class="deal-stock">🔥 <b>23</b> of 50 sets sold — Hurry!</div>
+            <div class="deal-actions">
+              <button class="btn btn-primary" onclick="addToCart(2)">Add to Cart</button>
+              <button class="btn btn-outline" onclick="openProductModal(2)">View Details</button>
+            </div>
+          </div>
+          <div class="deal-right">👘</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MARKETING MIX (7Ps) ── -->
+    <section id="marketing">
+      <div class="container">
+        <div class="section-label">Our E-Marketing Strategy</div>
+        <h2 class="section-title">Why Choose HiXeX?</h2>
+        <p class="section-sub">Built on the <strong>7Ps Marketing Mix</strong> — delivering authentic Ghanaian fashion with modern e-commerce excellence.</p>
+        <div class="mm-grid">
+          <div class="mm-card"><div class="mm-icon">👕</div><div class="mm-title">Product</div><div class="mm-desc">Authentic Ghanaian fashion from master artisans. Every piece is handcrafted and quality-checked before listing.</div></div>
+          <div class="mm-card"><div class="mm-icon">💰</div><div class="mm-title">Price</div><div class="mm-desc">Fair pricing in GHS. Direct-from-artisan model cuts middlemen costs — savings passed to you.</div></div>
+          <div class="mm-card"><div class="mm-icon">📍</div><div class="mm-title">Place</div><div class="mm-desc">Nationwide delivery across all 16 regions of Ghana. Real-time tracking via SMS.</div></div>
+          <div class="mm-card"><div class="mm-icon">📢</div><div class="mm-title">Promotion</div><div class="mm-desc">Email newsletters, social media, and WhatsApp marketing. Permission-based only — no spam.</div></div>
+          <div class="mm-card"><div class="mm-icon">👥</div><div class="mm-title">People</div><div class="mm-desc">Ghanaian support team available 24/7 via call, WhatsApp, and live chat.</div></div>
+          <div class="mm-card"><div class="mm-icon">⚙️</div><div class="mm-title">Process</div><div class="mm-desc">Streamlined ordering with MoMo integration, automated invoicing, and real-time tracking.</div></div>
+          <div class="mm-card"><div class="mm-icon">🏪</div><div class="mm-title">Physical Evidence</div><div class="mm-desc">Trust badges, SSL certificates, verified reviews, and professional Ghanaian branding.</div></div>
+          <div class="mm-card"><div class="mm-icon">📈</div><div class="mm-title">Scale</div><div class="mm-desc">Supporting local artisans through economies of scale while preserving traditional craftsmanship.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── REVIEWS ── -->
+    <section id="reviews">
+      <div class="container">
+        <div class="section-label">Customer Voices</div>
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="review-top">
+              <div class="reviewer-avatar">👨🏽</div>
+              <div><div class="reviewer-name">Kwame Asante</div><div class="reviewer-loc">📍 Accra, Ghana &nbsp;<span class="verified">✔ Verified Buyer</span></div></div>
+            </div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"The Kente print shirt is stunning! Paid with MoMo and it arrived in 2 days. The tracking feature worked perfectly. Medaase HiXeX!"</p>
+            <div class="review-date">March 2025</div>
+          </div>
+          <div class="review-card">
+            <div class="review-top">
+              <div class="reviewer-avatar">👩🏾</div>
+              <div><div class="reviewer-name">Abena Mensah</div><div class="reviewer-loc">📍 Kumasi, Ghana &nbsp;<span class="verified">✔ Verified Buyer</span></div></div>
+            </div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"The maxi dress is even better in person! Fit perfectly and the fabric is high quality. Will definitely order again."</p>
+            <div class="review-date">February 2025</div>
+          </div>
+          <div class="review-card">
+            <div class="review-top">
+              <div class="reviewer-avatar">👨🏿</div>
+              <div><div class="reviewer-name">Fiifi Boateng</div><div class="reviewer-loc">📍 Takoradi, Ghana &nbsp;<span class="verified">✔ Verified Buyer</span></div></div>
+            </div>
+            <div class="stars">★★★★☆</div>
+            <p class="review-text">"Great service! The SSL security gave me confidence to pay online. My Fugu set arrived in perfect condition."</p>
+            <div class="review-date">January 2025</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECURITY (CIA, SSL, SET, EDI) ── -->
+    <section id="security">
+      <div class="container">
+        <div class="section-label">Trust & Internet Security</div>
+        <h2 class="section-title">Your Security is Our Priority</h2>
+        <p class="section-sub">We implement enterprise-grade cyber security based on the <strong>CIA Principles</strong> — Confidentiality, Integrity &amp; Availability.</p>
+        <div class="security-grid">
+          <div class="security-list">
+            <div class="sec-item">
+              <div class="sec-icon">🔒</div>
+              <div><div class="sec-title">Confidentiality (SSL/TLS)</div><div class="sec-desc">All data transmitted is encrypted using 256-bit SSL. Your personal information and payment details remain private and secure from interception.</div></div>
+            </div>
+            <div class="sec-item">
+              <div class="sec-icon">🛡️</div>
+              <div><div class="sec-title">Integrity (SET Protocol)</div><div class="sec-desc">Secure Electronic Transaction (SET) verifies both buyer and seller identity using digital certificates, ensuring data is not tampered with during transmission.</div></div>
+            </div>
+            <div class="sec-item">
+              <div class="sec-icon">⏱️</div>
+              <div><div class="sec-title">Availability (24/7 Uptime)</div><div class="sec-desc">Our platform is monitored 24/7 against DDoS attacks and system failures. We maintain 99.9% uptime so you can shop anytime.</div></div>
+            </div>
+            <div class="sec-item">
+              <div class="sec-icon">📱</div>
+              <div><div class="sec-title">Mobile Money Security</div><div class="sec-desc">MoMo transactions are protected with PIN verification and real-time fraud monitoring. We never store your MoMo PIN.</div></div>
+            </div>
+          </div>
+          <div class="security-badges">
+            <div class="sec-badge"><div class="sec-badge-icon">🔐</div><div class="sec-badge-name">256-bit SSL</div><div class="sec-badge-desc">Industry-standard encryption</div></div>
+            <div class="sec-badge"><div class="sec-badge-icon">📱</div><div class="sec-badge-name">MoMo Verified</div><div class="sec-badge-desc">MTN, Vodafone, AirtelTigo</div></div>
+            <div class="sec-badge"><div class="sec-badge-icon">🏅</div><div class="sec-badge-name">SET Certified</div><div class="sec-badge-desc">Dual identity verification</div></div>
+            <div class="sec-badge"><div class="sec-badge-icon">✅</div><div class="sec-badge-name">PCI DSS</div><div class="sec-badge-desc">Card data compliance</div></div>
+            <div class="sec-badge sec-badge-wide"><div class="sec-badge-icon">📍</div><div class="sec-badge-name">Real-Time Tracking System</div><div class="sec-badge-desc">Track your order via SMS and email with unique tracking number. Delivery status updates at every stage.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── NEWSLETTER ── -->
+    <section id="newsletter">
+      <div class="container">
+        <div class="nl-card">
+          <div class="section-label">Permission-Based E-Marketing</div>
+          <h2 class="nl-title">Get Exclusive Deals First</h2>
+          <p class="nl-desc">Subscribe and receive personalized offers, new collection alerts, and Ghanaian fashion inspiration.</p>
+          <div class="nl-form">
+            <input type="email" id="nlEmail" placeholder="Enter your email address..." />
+            <button class="btn btn-primary" onclick="subscribeNewsletter()">Subscribe →</button>
+          </div>
+          <p class="nl-fine">🔒 We respect your privacy. No spam. No data selling. Ever.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-name">Hi<span>XeX</span></div>
+          <p class="footer-desc">Ghana's premier online destination for authentic fashion. Supporting local artisans, preserving heritage, and delivering quality with modern e-commerce.</p>
+          <div class="footer-social">
+            <a class="social-link" href="#">📘</a>
+            <a class="social-link" href="#">📸</a>
+            <a class="social-link" href="#">🐦</a>
+            <a class="social-link" href="#">📱</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="#products" onclick="filterCat('men',document.querySelector('.cat-card:nth-child(2)'));smoothGo('#products')">Men's Collection</a>
+          <a href="#products" onclick="filterCat('women',document.querySelector('.cat-card:nth-child(3)'));smoothGo('#products')">Women's Collection</a>
+          <a href="#products" onclick="filterCat('kids',document.querySelector('.cat-card:nth-child(4)'));smoothGo('#products')">Kids</a>
+          <a href="#products" onclick="filterCat('accessories',document.querySelector('.cat-card:nth-child(5)'));smoothGo('#products')">Accessories</a>
+          <a href="#deal" onclick="smoothGo('#deal')">Today's Deal 🔥</a>
+          <a href="size-guide.html">Size Guide 📏</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="about-hixex.html">About HiXeX</a>
+          <a href="our-artisans.html">Our Artisans</a>
+          <a href="7ps-strategy.html">7Ps Strategy</a>
+          <a href="affiliate-program.html">Affiliate Program</a>
+          <a href="press-media.html">Press &amp; Media</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="track-my-order.html">Track My Order</a>
+          <a href="returns-policy.html">Returns Policy</a>
+          <a href="payment-security.html">Payment Security</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="contact-us.html">Contact Us</a>
+          <a href="size-guide.html">Size Guide</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 HiXeX Ghana. All rights reserved. · Secured by SSL / SET Protocol</div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <a href="admin.html" style="font-size:11px;color:var(--muted);opacity:.5;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:.2s" onmouseover="this.style.opacity='1';this.style.color='var(--accent)'" onmouseout="this.style.opacity='.5';this.style.color='var(--muted)'">⚙ Admin</a>
+          <div class="footer-payments">
+            <div class="payment-icon">MOMO</div>
+            <div class="payment-icon">MTN</div>
+            <div class="payment-icon">VODA</div>
+            <div class="payment-icon">AIRTEL</div>
+            <div class="payment-icon">VISA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── CART DRAWER ── -->
+  <div id="cart-overlay" onclick="closeCart()"></div>
+  <div id="cart-drawer">
+    <div class="cart-header">
+      <h3>🛒 Your Cart (GHS)</h3>
+      <button class="close-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div>
+        <div class="cart-row"><span>Subtotal</span><span id="cartSubtotal">GHS 0.00</span></div>
+        <div class="cart-row"><span>Shipping</span><span id="cartShipping">GHS 30.00</span></div>
+        <div class="cart-row"><span>VAT (12.5%)</span><span id="cartTax">GHS 0.00</span></div>
+        <div class="cart-row total"><span>Total</span><span id="cartTotal">GHS 0.00</span></div>
+      </div>
+      <!-- Promo Code -->
+      <div style="margin-bottom:12px">
+        <div style="display:flex;gap:8px">
+          <input type="text" id="promoInput" placeholder="Promo code (e.g. GHANA50)"
+            style="flex:1;background:var(--bg3);border:1.5px solid var(--border);border-radius:9px;padding:10px 12px;color:var(--text);font-family:var(--font-b);font-size:13px;outline:none;text-transform:uppercase"
+            onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'"
+            onkeydown="if(event.key==='Enter')applyPromoCode()" />
+          <button onclick="applyPromoCode()" style="background:var(--accent);color:#000;font-family:var(--font-d);font-weight:700;font-size:13px;padding:10px 14px;border-radius:9px;border:none;cursor:pointer;white-space:nowrap">Apply</button>
+        </div>
+        <div id="cartPromoRow" style="display:none;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;background:rgba(46,125,50,.08);border:1px solid rgba(46,125,50,.2);border-radius:8px;padding:8px 12px"></div>
+      </div>
+      <button class="cart-checkout-btn" onclick="handleCheckoutClick()">Proceed to Checkout →</button>
+      <div id="cartLoginHint" style="display:none;text-align:center;font-size:12px;color:var(--muted);margin-top:8px">
+        🔒 <span style="color:var(--accent);cursor:pointer;text-decoration:underline" onclick="closeCart();openAuth('login')">Sign in</span> or <span style="color:var(--accent);cursor:pointer;text-decoration:underline" onclick="closeCart();openAuth('register')">create a free account</span> to checkout
+      </div>
+      <div class="cart-secure">🔒 SSL Secured · MoMo Protected · SET Verified</div>
+    </div>
+  </div>
+
+  <!-- ── PRODUCT DETAIL MODAL ── -->
+  <div id="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <button class="modal-close-btn" onclick="closeModal()">✕</button>
+      <div class="modal-inner">
+        <div class="modal-img" id="modalImg">📦</div>
+        <div class="modal-info">
+          <div class="modal-brand" id="modalBrand"></div>
+          <div class="modal-name" id="modalName"></div>
+          <div class="modal-rating" id="modalRating"></div>
+          <div class="modal-price" id="modalPrice"></div>
+          <div class="modal-original" id="modalOriginal"></div>
+          <div class="modal-desc" id="modalDesc"></div>
+          <div class="modal-specs" id="modalSpecs"></div>
+          <div class="modal-actions">
+            <button class="modal-add" id="modalAddBtn">Add to Cart</button>
+            <button class="modal-wish-btn" id="modalWishBtn" onclick="toggleWishById(0)">🤍</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CHECKOUT MODAL ── -->
+  <div id="checkout-overlay">
+    <div class="checkout-modal">
+      <div class="checkout-modal-header">
+        <h2>🛒 Secure Checkout (GHS)</h2>
+        <button class="close-btn" onclick="closeCheckout()">✕</button>
+      </div>
+      <div class="ssl-notice">🔒 SSL Encrypted · CIA Compliant · MoMo Protected</div>
+      <div class="checkout-section-title">Personal Information</div>
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="Kwame" id="ckFirstName" /></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Asante" id="ckLastName" /></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@email.com" id="ckEmail" /></div>
+      <div class="form-group"><label>Phone Number (for MoMo & Tracking)</label><input type="tel" placeholder="024 000 0000" id="ckPhone" /></div>
+      <div class="checkout-section-title">Delivery Address</div>
+      <div class="form-group"><label>Street Address</label><input type="text" placeholder="123 Independence Avenue" id="ckAddress" /></div>
+      <div class="form-row">
+        <div class="form-group"><label>City</label><input type="text" placeholder="Accra" id="ckCity" /></div>
+        <div class="form-group"><label>Region</label>
+          <select id="ckRegion">
+            <option>Greater Accra</option><option>Ashanti</option><option>Western</option>
+            <option>Eastern</option><option>Northern</option><option>Volta</option>
+            <option>Central</option><option>Upper East</option><option>Upper West</option>
+            <option>Bono</option><option>Ahafo</option><option>Bono East</option>
+            <option>Savannah</option><option>North East</option><option>Oti</option>
+            <option>Western North</option>
+          </select>
+        </div>
+      </div>
+      <div class="checkout-section-title">Payment Method</div>
+      <div class="payment-methods" style="grid-template-columns:repeat(4,1fr)">
+        <div class="pay-method active" onclick="selectPayment(this)">📱 Mobile Money</div>
+        <div class="pay-method" onclick="selectPayment(this)">💳 Card</div>
+        <div class="pay-method" onclick="selectPayment(this)">🅿️ PayPal</div>
+        <div class="pay-method" onclick="selectPayment(this)">🚚 Pay on Delivery</div>
+      </div>
+      <div id="momoFields">
+        <div class="form-group"><label>MoMo Provider</label>
+          <select id="ckMoMoProvider">
+            <option>MTN Ghana</option>
+            <option>Vodafone Cash</option>
+            <option>AirtelTigo Money</option>
+          </select>
+        </div>
+        <div class="form-group"><label>MoMo Number</label><input type="tel" placeholder="024 000 0000" id="ckMoMoNumber" /></div>
+      </div>
+      <div id="cardFields" style="display:none">
+        <div class="form-group"><label>Card Number</label><input type="text" placeholder="•••• •••• •••• ••••" maxlength="19" id="ckCard" oninput="formatCard(this)" /></div>
+        <div class="form-row">
+          <div class="form-group"><label>Expiry Date</label><input type="text" placeholder="MM / YY" id="ckExpiry" /></div>
+          <div class="form-group"><label>CVV</label><input type="text" placeholder="•••" maxlength="3" id="ckCvv" /></div>
+        </div>
+      </div>
+      <div id="podFields" style="display:none">
+        <div style="background:rgba(212,175,55,.06);border:1px solid rgba(212,175,55,.2);border-radius:10px;padding:16px;margin-bottom:14px">
+          <div style="font-family:var(--font-d);font-weight:700;color:var(--accent);margin-bottom:6px">🚚 Pay on Delivery</div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.6">Pay cash to our delivery agent when your order arrives. Available in Accra, Kumasi, and major cities. A GHS 10 handling fee applies.</div>
+        </div>
+      </div>
+      <div class="checkout-section-title">Order Summary</div>
+      <div id="ckOrderSummary"></div>
+      <div class="checkout-actions">
+        <button class="cancel-order-btn" onclick="closeCheckout()">Cancel</button>
+        <button class="place-order-btn" onclick="placeOrder()">🔒 Place Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ORDER SUCCESS & TRACKING ── -->
+  <div id="success-overlay">
+    <div class="success-modal">
+      <div class="success-icon">✅</div>
+      <h2>Order Placed!</h2>
+      <p>Your order has been placed and is being processed. You'll receive SMS updates with your tracking number.</p>
+      <div class="order-ref" id="orderRef">ORDER #HX-000000</div>
+      <div class="order-ref" style="background:var(--bg2);color:var(--accent);font-size:14px;margin-bottom:20px" id="trackingRef"></div>
+      <a id="whatsappShareBtn" href="#" target="_blank" rel="noopener"
+        style="display:none;align-items:center;justify-content:center;gap:10px;width:100%;background:#25D366;color:#fff;font-family:var(--font-d);font-weight:700;font-size:16px;padding:13px;border-radius:10px;text-decoration:none;margin-bottom:12px">
+        📱 Share via WhatsApp
+      </a>
+      <button class="btn btn-primary btn-full" onclick="closeSuccess()">Continue Shopping →</button>
+    </div>
+  </div>
+
+  <!-- ── TRACKING MODAL ── -->
+  <div id="tracking-overlay" style="position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:5500;display:none;align-items:center;justify-content:center;padding:20px;">
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:20px;width:480px;max-width:100%;padding:36px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:20px">
+        <h2 style="font-family:var(--font-d);color:var(--white)">📍 Track Order</h2>
+        <button class="close-btn" onclick="document.getElementById('tracking-overlay').style.display='none'">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Enter Tracking Number</label>
+        <input type="text" id="trackingInput" placeholder="HX-12345678-123" style="background:var(--bg3);border:1.5px solid var(--border);border-radius:9px;padding:12px;color:var(--text);width:100%" />
+      </div>
+      <button class="btn btn-primary btn-full" onclick="trackOrder()">Track Order</button>
+      <div id="trackingResult" style="margin-top:20px;display:none">
+        <div style="background:var(--bg3);border-radius:10px;padding:16px;">
+          <div style="color:var(--accent);margin-bottom:10px;font-weight:bold">📍 Current Status:</div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+            <span style="color:var(--success)">✅</span>
+            <span>Order Confirmed</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+            <span style="color:var(--success)">✅</span>
+            <span>Payment Verified</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+            <span style="color:var(--warning)">⏳</span>
+            <span>Processing at Warehouse</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+            <span>⬜</span>
+            <span style="color:var(--muted)">Out for Delivery</span>
+          </div>
+          <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+            <div>Estimated Delivery: <span style="color:var(--white)">2-3 business days</span></div>
+            <div>Carrier: <span style="color:var(--white)">HiXeX Logistics</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RECENTLY VIEWED ── -->
+  <section id="recentlyViewedSection" style="display:none;padding:60px 0;border-top:1px solid var(--border)">
+    <div class="container">
+      <div class="section-label">Your Browsing History</div>
+      <h2 class="section-title">Recently <span style="color:var(--accent)">Viewed</span></h2>
+      <div class="products-grid" id="recentlyViewedGrid" style="margin-top:32px"></div>
+    </div>
+  </section>
+
+  <!-- ── WHATSAPP FLOATING BUTTON ── -->
+  <a href="https://wa.me/233544635571?text=Hello%20HiXeX!%20I%20need%20help%20with%20my%20order." target="_blank" rel="noopener"
+    style="position:fixed;bottom:100px;right:28px;z-index:7999;width:52px;height:52px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 6px 20px rgba(37,211,102,.4);transition:.2s;text-decoration:none"
+    onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"
+    title="Chat with us on WhatsApp">💬</a>
+
+  <!-- ── AI CHAT BUBBLE ── -->
+  <div id="ai-chat-wrap" style="position:fixed;bottom:28px;right:28px;z-index:8000">
+    <div id="ai-chat-box" style="display:none;position:absolute;bottom:70px;right:0;width:340px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;flex-direction:column">
+      <div style="background:linear-gradient(135deg,var(--accent),var(--accent2));padding:16px 20px;display:flex;align-items:center;justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font-size:20px">🤖</div>
+          <div>
+            <div style="font-family:var(--font-d);font-weight:700;font-size:16px;color:#000">HiXeX Assistant</div>
+            <div style="font-size:11px;color:rgba(0,0,0,.6)">Powered by AI · Always here</div>
+          </div>
+        </div>
+        <button onclick="toggleChat()" style="background:none;border:none;cursor:pointer;font-size:18px;color:#000;opacity:.6">✕</button>
+      </div>
+      <div id="chat-messages" style="height:300px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px">
+        <div class="chat-msg bot">
+          <div class="chat-bubble">Akwaaba! 🇬🇭 I'm your HiXeX shopping assistant. Ask me anything about our products, sizing, shipping, or MoMo payments!</div>
+        </div>
+      </div>
+      <div style="padding:12px;border-top:1px solid var(--border);display:flex;gap:8px">
+        <input type="text" id="chatInput" placeholder="Ask me anything..." 
+          style="flex:1;background:var(--bg3);border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--text);font-family:var(--font-b);font-size:13px;outline:none"
+          onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'"
+          onkeydown="if(event.key==='Enter')sendChatMessage()" />
+        <button onclick="sendChatMessage()" style="background:var(--accent);color:#000;border:none;border-radius:10px;padding:10px 14px;cursor:pointer;font-size:18px">➤</button>
+      </div>
+    </div>
+    <button id="chat-bubble-btn" onclick="toggleChat()"
+      style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;cursor:pointer;font-size:26px;box-shadow:0 8px 24px rgba(212,175,55,.4);display:flex;align-items:center;justify-content:center;transition:.2s"
+      onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+      🤖
+    </button>
+  </div>
+
+  <!-- ── TOAST CONTAINER ── -->
+  <div id="toast-container"></div>
+
+  <!-- ══════════════════════════════════════════
+       AUTH MODAL (Login / Register) with Ghana Phone
+  ══════════════════════════════════════════ -->
+  <div id="auth-overlay" onclick="if(event.target===this)closeAuth()">
+    <div class="auth-modal">
+
+      <!-- Close -->
+      <button class="auth-close" onclick="closeAuth()">✕</button>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <div class="auth-tab active" data-tab="login"    onclick="switchAuthTab('login')">Sign In</div>
+        <div class="auth-tab"        data-tab="register" onclick="switchAuthTab('register')">Create Account</div>
+      </div>
+
+      <!-- ── LOGIN PANEL ── -->
+      <div class="auth-panel active" id="panel-login">
+        <div class="auth-header">
+          <div class="auth-logo">Hi<span>XeX</span></div>
+          <div class="auth-subtitle">Akwaaba! Sign in to your account.</div>
+        </div>
+
+        <!-- Alert -->
+        <div class="auth-alert" id="login-alert">
+          <span>ℹ️</span><span class="alert-msg"></span>
+        </div>
+
+        <!-- Social -->
+        <div class="auth-socials">
+          <button class="auth-social-btn auth-google-btn" onclick="socialLogin('Google')">
+            <svg width="18" height="18" viewBox="0 0 48 48" style="flex-shrink:0">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+            Continue with Google
+          </button>
+          <button class="auth-social-btn auth-fb-btn" onclick="socialLogin('Facebook')">
+            <svg width="18" height="18" viewBox="0 0 24 24" style="flex-shrink:0">
+              <path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+            Continue with Facebook
+          </button>
+        </div>
+
+        <div class="auth-divider">or continue with email</div>
+
+        <!-- Email -->
+        <div class="auth-form-group">
+          <label for="login-email">Email Address</label>
+          <div class="auth-input-wrap">
+            <span class="auth-input-icon">📧</span>
+            <input class="auth-input" type="email" id="login-email" placeholder="you@email.com" autocomplete="email" />
+          </div>
+          <div class="auth-error-msg" id="login-em-err"></div>
+        </div>
+
+        <!-- Password -->
+        <div class="auth-form-group">
+          <label for="login-password">Password</label>
+          <div class="auth-input-wrap">
+            <span class="auth-input-icon">🔒</span>
+            <input class="auth-input" type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" />
+            <span class="auth-eye" id="login-eye" onclick="togglePw('login-eye','login-password')">👁️</span>
+          </div>
+          <div class="auth-error-msg" id="login-pw-err"></div>
+        </div>
+
+        <!-- Remember / Forgot -->
+        <div class="auth-row">
+          <label class="auth-check-label">
+            <input type="checkbox" id="login-remember" />
+            Remember me
+          </label>
+          <span class="auth-forgot" onclick="forgotPassword()">Forgot password?</span>
+        </div>
+
+        <!-- Submit -->
+        <button class="auth-submit" id="login-btn" onclick="handleLogin()">
+          <span class="btn-text">Sign In →</span>
+          <div class="btn-spinner"></div>
+        </button>
+
+        <div class="auth-switch">
+          Don't have an account? <span onclick="switchAuthTab('register')">Create one free</span>
+        </div>
+      </div>
+
+      <!-- ── REGISTER PANEL (with Ghana phone) ── -->
+      <div class="auth-panel" id="panel-register">
+        <div class="auth-header">
+          <div class="auth-logo">Hi<span>XeX</span></div>
+          <div class="auth-subtitle">Create your free account for MoMo payments.</div>
+        </div>
+
+        <!-- Alert -->
+        <div class="auth-alert" id="register-alert">
+          <span>ℹ️</span><span class="alert-msg"></span>
+        </div>
+
+        <!-- Social -->
+        <div class="auth-socials">
+          <button class="auth-social-btn auth-google-btn" onclick="socialLogin('Google')">
+            <svg width="18" height="18" viewBox="0 0 48 48" style="flex-shrink:0">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+            Continue with Google
+          </button>
+          <button class="auth-social-btn auth-fb-btn" onclick="socialLogin('Facebook')">
+            <svg width="18" height="18" viewBox="0 0 24 24" style="flex-shrink:0">
+              <path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+            Continue with Facebook
+          </button>
+        </div>
+
+        <div class="auth-divider">or fill in your details</div>
+
+        <!-- Name row -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="auth-form-group">
+            <label for="reg-firstname">First Name</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon">👤</span>
+              <input class="auth-input" type="text" id="reg-firstname" placeholder="Kwame" autocomplete="given-name" />
+            </div>
+            <div class="auth-error-msg" id="reg-fn-err"></div>
+          </div>
+          <div class="auth-form-group">
+            <label for="reg-lastname">Last Name</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon">👤</span>
+              <input class="auth-input" type="text" id="reg-lastname" placeholder="Asante" autocomplete="family-name" />
+            </div>
+            <div class="auth-error-msg" id="reg-ln-err"></div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="auth-form-group">
+          <label for="reg-email">Email Address</label>
+          <div class="auth-input-wrap">
+            <span class="auth-input-icon">📧</span>
+            <input class="auth-input" type="email" id="reg-email" placeholder="you@email.com" autocomplete="email" />
+          </div>
+          <div class="auth-error-msg" id="reg-em-err"></div>
+        </div>
+
+        <!-- Phone (Ghana) -->
+        <div class="auth-form-group">
+          <label for="reg-phone">Mobile Money Number</label>
+          <div class="auth-input-wrap">
+            <span class="auth-input-icon">📱</span>
+            <input class="auth-input" type="tel" id="reg-phone" placeholder="024 000 0000" autocomplete="tel" />
+          </div>
+          <div class="auth-error-msg" id="reg-ph-err"></div>
+        </div>
+
+        <!-- Password -->
+        <div class="auth-form-group">
+          <label for="reg-password">Password</label>
+          <div class="auth-input-wrap">
+            <span class="auth-input-icon">🔒</span>
+            <input class="auth-input" type="password" id="reg-password" placeholder="Min. 8 characters"
+              autocomplete="new-password" oninput="checkPasswordStrength(this.value)" />
+            <span class="auth-eye" id="reg-eye" onclick="togglePw('reg-eye','reg-password')">👁️</span>
+          </div>
+          <div class="pw-strength">
+            <div class="pw-strength-bar"><div class="pw-strength-fill" id="pw-fill"></div></div>
+            <div class="pw-strength-label" id="pw-label"></div>
+          </div>
+          <div class="auth-error-msg" id="reg-pw-err"></div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="auth-form-group">
+          <label for="reg-confirm">Confirm Password</label>
+          <div class="auth-input-wrap">
+            <span class="auth-input-icon">🔑</span>
+            <input class="auth-input" type="password" id="reg-confirm" placeholder="Repeat your password"
+              autocomplete="new-password" />
+            <span class="auth-eye" id="cf-eye" onclick="togglePw('cf-eye','reg-confirm')">👁️</span>
+          </div>
+          <div class="auth-error-msg" id="reg-cf-err"></div>
+        </div>
+
+        <!-- Terms -->
+        <div class="auth-terms">
+          By creating an account you agree to our
+          <a onclick="showToast('success','Terms of Service — coming soon!')">Terms of Service</a>
+          and
+          <a onclick="showToast('success','Privacy Policy — coming soon!')">Privacy Policy</a>.
+          Your data is protected under our CIA security framework.
+        </div>
+
+        <!-- Submit -->
+        <button class="auth-submit" id="reg-btn" onclick="handleRegister()">
+          <span class="btn-text">Create Account →</span>
+          <div class="btn-spinner"></div>
+        </button>
+
+        <div class="auth-switch">
+          Already have an account? <span onclick="switchAuthTab('login')">Sign in</span>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /#auth-overlay -->
+
+  <script src="products.js"></script>
+  <script src="cart.js"></script>
+  <script src="ui.js"></script>
+  <script src="main.js"></script>
+  <script src="auth.js"></script>
+  <script src="session.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      updateWishButtons();
+      renderRecentlyViewed();
+      updateCartCheckoutState();
+    });
+
+    /* ── ADMIN SHORTCUT: Ctrl + Shift + A ── */
+    document.addEventListener('keydown', function(e) {
+      if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+        window.location.href = 'admin.html';
+      }
+    });
+
+    function navigateToWishlist() {
+      if (!isUserLoggedIn()) { showToast('error', 'Please sign in to view your wishlist 🇬🇭'); openAuth('login'); return; }
+      window.location.href = 'wishlist.html';
+    }
+
+    /* ── AI CHAT ── */
+    var chatOpen = false;
+    function toggleChat() {
+      chatOpen = !chatOpen;
+      var box = document.getElementById('ai-chat-box');
+      box.style.display = chatOpen ? 'flex' : 'none';
+      if (chatOpen) {
+        document.getElementById('chatInput').focus();
+        document.getElementById('chat-bubble-btn').innerHTML = '✕';
+      } else {
+        document.getElementById('chat-bubble-btn').innerHTML = '🤖';
+      }
+    }
+
+    function addChatMsg(text, role) {
+      var msgs = document.getElementById('chat-messages');
+      var div  = document.createElement('div');
+      div.className = 'chat-msg ' + role;
+      div.innerHTML = '<div class="chat-bubble">' + text + '</div>';
+      msgs.appendChild(div);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    function addTypingIndicator() {
+      var msgs = document.getElementById('chat-messages');
+      var div  = document.createElement('div');
+      div.className = 'chat-msg bot';
+      div.id = 'typing-indicator';
+      div.innerHTML = '<div class="chat-bubble" style="color:var(--muted)">✦ Thinking...</div>';
+      msgs.appendChild(div);
+      msgs.scrollTop = msgs.scrollHeight;
+      return div;
+    }
+
+    async function sendChatMessage() {
+      var input = document.getElementById('chatInput');
+      var text  = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      addChatMsg(text, 'user');
+      var typing = addTypingIndicator();
+
+      // Build product context
+      var productContext = products.map(function(p) {
+        return p.name + ' (' + p.category + ') — GHS ' + p.price + (p.original ? ', was GHS ' + p.original : '') + '. ' + p.desc;
+      }).join('\n');
+
+      try {
+        var response = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'claude-sonnet-4-20250514',
+            max_tokens: 300,
+            system: 'You are a friendly shopping assistant for HiXeX Ghana, a premium Ghanaian fashion e-commerce store. ' +
+              'You help customers with product questions, sizing, shipping, MoMo payments, and returns. ' +
+              'Always be warm and use occasional Ghanaian expressions like "Akwaaba", "Medaase", "Yaa da yie". ' +
+              'Keep answers concise (2-3 sentences max). ' +
+              'Available products:\n' + productContext + '\n' +
+              'Key info: Free shipping over GHS 500. 7-day returns. MoMo (MTN, Vodafone, AirtelTigo) accepted. ' +
+              'Promo codes: GHANA50 (GHS 50 off), KENTE20 (20% off), ARTISAN10 (10% off), HIXEX15 (15% off). ' +
+              'Delivery: Same-day Accra, 2-3 days nationwide.',
+            messages: [{ role: 'user', content: text }]
+          })
+        });
+        var data = await response.json();
+        typing.remove();
+        var reply = data.content && data.content[0] ? data.content[0].text : 'I apologise — something went wrong. Please try again!';
+        addChatMsg(reply, 'bot');
+      } catch(err) {
+        typing.remove();
+        addChatMsg('Sorry, I\'m having trouble connecting right now. Please try again shortly! 🇬🇭', 'bot');
+      }
+    }
+  </script>
+
+  <style>
+    .chat-msg { display:flex; }
+    .chat-msg.user { justify-content:flex-end; }
+    .chat-msg.bot  { justify-content:flex-start; }
+    .chat-bubble {
+      max-width: 80%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .chat-msg.user .chat-bubble {
+      background: var(--accent);
+      color: #000;
+      border-radius: 14px 14px 4px 14px;
+    }
+    .chat-msg.bot .chat-bubble {
+      background: var(--bg3);
+      color: var(--text);
+      border-radius: 14px 14px 14px 4px;
+    }
+  </style>
+</body>
+</html>
